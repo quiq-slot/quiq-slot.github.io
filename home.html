@@ -1,0 +1,363 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--c:#c9a86a}
+*{box-sizing:border-box;font-family:Arial}body{margin:0;color:#111;background-color:#fbf7ee;background-image:linear-gradient(rgba(201,168,106,.10),rgba(201,168,106,.10)),url('background.jpg');background-size:auto,420px}
+.page{display:none;padding-bottom:104px}.on{display:block}.head{padding:14px 16px 10px}
+.row{display:flex;align-items:center;gap:10px}.pic{width:52px;height:52px;border-radius:50%;object-fit:cover;cursor:pointer;border:3px solid #fff}
+.icon{width:44px;height:44px;background:#fff;border-radius:50%;box-shadow:0 2px 10px #0002;display:grid;place-items:center;font-size:20px;position:relative;cursor:pointer;flex:none}
+.dot{position:absolute;top:7px;right:9px;width:9px;height:9px;background:red;border-radius:50%}
+.logo{flex:1;line-height:1;cursor:pointer}
+.logo .name{font-family:Georgia,serif;font-size:31px;font-weight:900;letter-spacing:-1px;color:#111}
+.logo .name i{font-style:normal;color:var(--c);position:relative}
+.logo .name i:before{content:"";position:absolute;top:-4px;right:-3px;width:13px;height:7px;background:var(--c);border-radius:100% 0 100% 0;transform:rotate(-18deg)}
+.logo .name span{color:var(--c)}
+.logo svg{display:block;width:138px;height:10px;margin-top:-3px}
+.logo .tag{font-size:10px;letter-spacing:3px;font-weight:bold;color:var(--c);margin-top:1px}
+.search{margin-top:12px}.search input{width:100%;padding:14px;border:0;border-radius:13px;background:#fff;box-shadow:0 2px 8px #0001}
+.banner{margin:0 16px;background:rgba(0,0,0,.62);color:#fff;border-radius:16px;padding:11px 14px;box-shadow:0 2px 8px #0002}
+.banner h1{margin:0;font-size:19px;line-height:1.2}.banner h1 span{color:#5eead4}
+.banner p{margin:3px 0 7px;font-size:12px;color:#e8e8e8}
+.banner button{background:var(--c);color:var(--ct,#fff);border:0;padding:6px 12px;border-radius:22px;font-weight:bold;font-size:13px}
+.cats{display:flex;gap:15px;overflow:auto;padding:12px 16px 6px}.cat{text-align:center;font-size:12px;min-width:64px;cursor:pointer;font-weight:bold}
+.cat img{width:62px;height:62px;border-radius:50%;object-fit:cover;display:block;margin:auto;border:3px solid #fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:12px 16px}
+.card{background:#000;color:#fff;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px #0003}
+.ph{position:relative}.ph img{width:100%;height:118px;object-fit:cover;display:block}
+.rate{position:absolute;top:8px;left:8px;background:#fff;color:#111;padding:4px 9px;border-radius:16px;font-size:13px;font-weight:bold}
+.open{position:absolute;bottom:8px;left:8px;background:#fff;color:var(--c);padding:4px 9px;border-radius:16px;font-size:12px;font-weight:bold}
+.heart{position:absolute;top:8px;right:8px;width:34px;height:34px;background:#fff;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#e91e63}
+.card section{padding:11px}.card .small{color:#e8e8e8}
+.small{font-size:13px;color:#555;margin:4px 0}.green{color:var(--c);font-weight:bold;font-size:13px}
+.book{width:100%;background:var(--c);color:var(--ct,#fff);border:0;padding:12px;border-radius:9px;margin-top:9px;font-size:15px;cursor:pointer}
+.red{background:#e53935;color:#fff}.greybtn{background:#eee;color:#111}
+.token{background:#111;color:#fff;border:3px dashed var(--c);border-radius:16px;padding:14px;margin:12px 0;text-align:center}
+.token b{display:block;font-size:44px;color:#5eead4;line-height:1.1}
+.token span{font-size:13px}
+.nav{position:fixed;left:16px;right:16px;bottom:14px;background:#000;display:flex;justify-content:space-around;padding:8px 6px;border-radius:30px;box-shadow:0 8px 24px #0004;font-size:11px;text-align:center;color:#ccc;z-index:5}
+.nav span{cursor:pointer;flex:1;padding:4px 0;border-radius:22px}
+.nav b{display:grid;place-items:center;width:40px;height:40px;margin:0 auto 2px;border-radius:50%;font-size:20px;font-weight:normal}
+.nav .act{color:#fff;font-weight:bold}
+.nav .act b{background:var(--c);color:var(--ct,#fff)}
+#shade{position:fixed;inset:0;background:#0006;z-index:8;display:none}
+#drawer{position:fixed;inset:0 auto 0 0;width:62%;max-width:258px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);z-index:9;padding:16px;transform:translateX(-105%);transition:.3s;box-shadow:2px 0 16px #0003;overflow:auto;border-radius:0 22px 22px 0}
+#drawer.open{transform:none}
+.dbtn{display:flex;gap:11px;align-items:center;width:100%;background:transparent;border:0;border-bottom:1px solid #00000012;padding:12px 2px;font-size:15px;text-align:left;cursor:pointer}
+.dbtn span{width:36px;height:36px;background:rgba(0,0,0,.07);color:var(--c);border-radius:11px;display:grid;place-items:center;font-size:17px;flex:none}
+.box{padding:16px}.svc{background:#fff;box-shadow:0 2px 8px #0001;padding:15px;border-radius:13px;margin:9px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.svc.sel{outline:2px solid var(--c)}input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:11px;margin:6px 0;background:#fff;font-family:Arial}
+.dates{display:flex;gap:10px;overflow:auto;padding:4px 0}
+.dcard{min-width:62px;background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:10px 0;text-align:center;cursor:pointer}
+.dcard b{display:block;font-size:19px}.dcard span{font-size:12px;color:#777}
+.dcard.sel{background:var(--c);color:var(--ct,#fff);border-color:var(--c)}.dcard.sel span{color:var(--ct,#fff)}
+.clockwrap{padding:6px 0;text-align:center}
+#clock{width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.38);border:3px solid var(--c);margin:8px auto;position:relative;touch-action:none;cursor:pointer}
+.num{position:absolute;width:32px;height:32px;margin:-16px;display:grid;place-items:center;font-weight:bold;color:#333;border-radius:50%}
+.num.sel{background:var(--c);color:var(--ct,#fff)}
+.hand{position:absolute;left:50%;bottom:50%;transform-origin:bottom;border-radius:4px;pointer-events:none}
+#hHand{width:6px;height:60px;background:#111;margin-left:-3px}
+#mHand{width:4px;height:86px;background:var(--c);margin-left:-2px}
+.center{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;background:var(--c);border-radius:50%}
+.chips{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.chip{border:1px solid #ddd;background:rgba(255,255,255,.85);border-radius:20px;padding:8px 18px;cursor:pointer}
+.chip.sel{background:var(--c);color:var(--ct,#fff);border-color:var(--c);font-weight:bold}
+#timeTxt{font-size:30px;font-weight:bold;color:var(--c)}
+#modeTxt{font-size:13px;color:#555;font-weight:bold}
+.catgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;padding:16px}
+.catgrid .cat{min-width:0}.catgrid .cat img{width:74px;height:74px}
+.picgrid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;padding:16px}
+.picgrid img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;cursor:pointer;border:3px solid #fff;box-shadow:0 3px 10px #0002}
+.picgrid img.sel{border-color:var(--c);outline:3px solid var(--c)}
+.pop{position:fixed;inset:0;background:#0009;display:none;place-items:center;z-index:20}
+.pop .in{background:#fff;width:90%;border-radius:20px;padding:24px;text-align:left}
+#bomb{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;place-items:center;z-index:30;text-align:center;overflow:auto;padding:16px 0}
+#bomb .in{background:#fff;width:90%;border-radius:24px;padding:24px 22px;animation:zoom .45s;margin:auto}
+@keyframes zoom{0%{transform:scale(.4)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.tick{width:74px;height:74px;margin:auto;background:var(--c);color:var(--ct,#fff);border-radius:50%;display:grid;place-items:center;font-size:40px;animation:zoom .6s}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:31}
+.swatches{display:flex;gap:14px;padding:8px 2px;flex-wrap:wrap}
+.sw{width:46px;height:46px;border-radius:50%;cursor:pointer;border:3px solid #fff;box-shadow:0 2px 8px #0003}
+.sw.sel{outline:3px solid #111}
+em{font-style:normal}
+</style></head><body>
+
+<div id="shade" onclick="closeDrawer()"></div>
+<div id="drawer">
+<div class="row"><img class="pic mainPic" src="kurta_wala.jpg" onclick="go('pics')"><div style="flex:1"><b id="dname">Rahul Kumar</b><div class="small">MG Road, Bengaluru</div></div>
+<div class="icon" onclick="closeDrawer()">✕</div></div><div style="height:10px"></div>
+<button class="dbtn" onclick="go('profile')"><span>◉</span><em data-t="profile"></em></button>
+<button class="dbtn" onclick="go('category')"><span>▦</span><em data-t="category"></em></button>
+<button class="dbtn" onclick="go('setting')"><span>⚙</span><em data-t="setting"></em></button>
+<button class="dbtn" onclick="go('myshop')"><span>⌂</span><em data-t="myShop"></em></button>
+<button class="dbtn" onclick="go('bookings')"><span>▤</span><em data-t="myBooking"></em></button>
+<button class="dbtn" onclick="showFav()"><span>♡</span><em data-t="favorite"></em></button>
+<button class="dbtn" onclick="go('history')"><span>◷</span><em data-t="history"></em></button>
+<button class="dbtn" onclick="go('about')"><span>i</span><em data-t="about"></em></button>
+<button class="dbtn" onclick="openShare('service')"><span>📤</span><em>Share Your Service</em></button>
+<button class="dbtn" onclick="openShare('friend')"><span>👥</span><em>Share With Friend</em></button>
+<button class="dbtn" onclick="doLogout()"><span>↪</span><em data-t="logout"></em></button>
+</div>
+
+<div id="home" class="page on">
+<div class="head"><div class="row">
+<div class="icon" onclick="openDrawer()">☰</div>
+<img class="pic mainPic" src="kurta_wala.jpg" onclick="go('pics')">
+<div class="logo" onclick="render('')">
+<div class="name">Qu<i>ı</i>q <span>Slot</span></div>
+<svg viewBox="0 0 138 10"><path d="M2 7 Q35 -3 70 5 T136 3" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg>
+<div class="tag">SAVE YOUR TIME</div>
+</div>
+<div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--c)" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><i class="dot"></i></div>
+<div class="icon" onclick="showFav()">♡</div></div>
+<div class="search"><input id="searchBox" oninput="render(this.value)"></div></div>
+<div class="banner"><h1><span data-t="banner1" style="color:#fff"></span> <span data-t="banner2"></span></h1><p data-t="bannerSub"></p><button onclick="document.getElementById('shopGrid').scrollIntoView()"><em data-t="slotBook"></em> →</button></div>
+<div class="cats" id="cats"></div>
+<div class="row" style="padding:8px 16px 0"><b style="flex:1;font-size:20px" id="shopTitle"></b><span class="green" onclick="render('')"><em data-t="seeAll"></em> ›</span></div>
+<div class="grid" id="shopGrid"></div></div>
+
+<div id="pics" class="page"><div class="box"><button class="book" data-t="back" onclick="go('home')"></button>
+<h2 data-t="picTitle"></h2><p class="small" data-t="picSub"></p></div>
+<div class="picgrid" id="picGrid"></div></div>
+
+<div id="category" class="page"><div class="box"><h2 data-t="category"></h2></div><div class="catgrid" id="catGrid"></div></div>
+
+<div id="shop" class="page"><div class="box"><button class="book" data-t="back" onclick="go('home')"></button><div id="detail"></div>
+<h3 data-t="services"></h3><div id="svcs"></div>
+<button class="book" id="bookNowBtn" data-t="bookNow" onclick="showBookArea()"></button>
+<div id="bookArea" style="display:none">
+<h3 data-t="dateChoose"></h3><div class="dates" id="dates"></div>
+<h3 data-t="clockTitle"></h3>
+<div class="clockwrap"><div id="timeTxt"></div><div id="modeTxt"></div>
+<div id="clock"><div class="hand" id="hHand"></div><div class="hand" id="mHand"></div><div class="center"></div></div>
+<div class="chips">
+<button class="chip sel" id="amBtn" onclick="setAmpm('AM')">AM</button>
+<button class="chip" id="pmBtn" onclick="setAmpm('PM')">PM</button>
+<button class="chip" data-t="againHour" onclick="setMode('h')"></button>
+</div></div>
+<input id="note" style="margin-top:14px"><button class="book" data-t="confirmSlot" onclick="confirmBook()"></button>
+</div></div></div>
+
+<div id="bookings" class="page"><div class="box"><h2 data-t="myBooking"></h2><div id="bookList"></div></div></div>
+<div id="history" class="page"><div class="box"><h2 data-t="history"></h2><div id="historyList"></div></div></div>
+
+<div id="profile" class="page"><div class="box"><h2 data-t="profile"></h2>
+<img class="pic mainPic" style="width:90px;height:90px" src="kurta_wala.jpg" onclick="go('pics')">
+<p class="small" data-t="photoClick"></p>
+<input id="pname" value="Rahul Kumar"><input value="9876543210"><input value="MG Road, Bengaluru">
+<select id="gender"></select>
+<button class="book" data-t="save" onclick="saveProfile()"></button><p id="saved" class="green"></p></div></div>
+
+<div id="setting" class="page"><div class="box"><h2 data-t="setting"></h2>
+<h3 data-t="language"></h3>
+<div class="svc" onclick="toggleBox('langList')"><span id="langNow"></span><b>▼</b></div>
+<div id="langList" style="display:none"></div>
+<h3 data-t="color"></h3>
+<div class="svc" onclick="toggleBox('swatches')"><span class="row"><span id="colorNow" style="width:34px;height:34px;border-radius:50%;display:inline-block;border:3px solid #fff;box-shadow:0 2px 8px #0003"></span><span id="colorName"></span></span><b>▼</b></div>
+<div class="swatches" id="swatches" style="display:none"></div>
+<button class="book" data-t="save" onclick="saveSettings()"></button>
+<div class="svc"><span data-t="notification"></span><b class="green" data-t="on"></b></div>
+<div class="svc"><span data-t="location"></span><b>MG Road</b></div>
+</div></div>
+
+<div id="myshop" class="page"><div class="box"><h2 data-t="myShop"></h2>
+<p class="small" data-t="myShopEmpty"></p>
+<button class="book" onclick="alert(L.shopSoon)">+ <em data-t="addShop"></em></button></div></div>
+
+<div id="about" class="page"><div class="box"><h2 data-t="about"></h2>
+<div class="svc" style="display:block"><b>Quiq Slot</b><br><span class="small" data-t="aboutText"></span></div></div></div>
+
+<div class="pop" id="cancelPop"><div class="in">
+<h2 style="margin-top:0" data-t="cancelWhy"></h2>
+<p class="small" id="cancelShop"></p>
+<textarea id="reason" rows="3"></textarea>
+<button class="book red" data-t="confirmCancel" onclick="confirmCancel()"></button>
+<button class="book greybtn" data-t="noKeep" onclick="cancelPop.style.display='none'"></button>
+</div></div>
+
+<div class="pop" id="sharePop"><div class="in">
+<h2 style="margin-top:0" id="shareTitle"></h2>
+<div id="serviceBoxes">
+<input id="shShop" placeholder="Shop Name">
+<input id="shOwner" placeholder="Owner Name">
+</div>
+<input id="shName" placeholder="Name">
+<input id="shMobile" type="tel" placeholder="Mobile Number">
+<button class="book" style="background:#25D366;color:#fff" onclick="sendShare()">Share on WhatsApp</button>
+<button class="book greybtn" onclick="sharePop.style.display='none'">Cancel</button>
+</div></div>
+
+<canvas id="confetti"></canvas>
+<div id="bomb"><div class="in"><div class="tick">✓</div>
+<h1 style="color:var(--c);margin:12px 0 6px" data-t="congrats"></h1>
+<div id="popTxt"></div>
+<button class="book" data-t="myBookingSee" onclick="bomb.style.display='none';go('bookings')"></button>
+<button class="book" data-t="callWa" onclick="callShop()"></button>
+<button class="book greybtn" data-t="backHome" onclick="bomb.style.display='none';go('home');render('')"></button>
+</div></div>
+
+<div class="nav">
+<span id="nav-home" class="act" onclick="go('home');render('')"><b>⌂</b><em data-t="home"></em></span>
+<span id="nav-category" onclick="go('category')"><b>▦</b><em data-t="categories"></em></span>
+<span id="nav-bookings" onclick="go('bookings')"><b>▤</b><em data-t="orders"></em></span>
+<span id="nav-fav" onclick="showFav()"><b>♡</b><em data-t="saved"></em></span>
+<span id="nav-profile" onclick="go('profile')"><b>◉</b><em data-t="profile"></em></span></div>
+
+<script>
+if(localStorage.loggedIn!='yes')location.href='index.html';
+let T={
+en:{search:'Search shops, services near you',banner1:"Today's slot,",banner2:'without the queue',bannerSub:'Book a time and walk straight in',slotBook:'Book Slot',recommended:'Recommended Shops',seeAll:'See All',bookSlot:'Book Slot',openNow:'Open Now',reviews:'reviews',home:'Home',categories:'Categories',orders:'Orders',saved:'Saved',profile:'Profile',category:'Category',setting:'Settings',myShop:'My Shop',myBooking:'My Booking',favorite:'Favorite',history:'History',about:'About',logout:'Logout',logoutDone:'Logged out',back:'Back',picTitle:'Choose profile picture',picSub:'Tap the picture you like, it will be set',services:'Services',dateChoose:'Choose date',clockTitle:'Set time on the round clock',firstHour:'First choose the hour',nowMinute:'Now choose minutes',againHour:'Hour again',note:'Write a note',confirmSlot:'Confirm Slot',language:'Language',color:'Colour',notification:'Notification',location:'Location',on:'On',myShopEmpty:'You do not have a shop yet.',addShop:'Add Your Shop',shopSoon:'Add shop page coming soon',aboutText:'Book a slot at a nearby shop without the queue.',callWa:'Call / WhatsApp',cancel:'Cancel',upcoming:'Upcoming',cancelled:'Cancelled',noBooking:'No bookings',noHistory:'No history',noFav:'No favorites yet, tap the heart on a shop',noShop:'No shop found',shops:'Shops',favShops:'Favorite Shops',congrats:'Congratulations!',slotBooked:'Slot booked!',reach:'Please reach 10 minutes early.',myBookingSee:'See My Booking',backHome:'Back to Home',cancelWhy:'Why are you cancelling?',reasonPh:'Type reason, like no time, some work came up',confirmCancel:'Confirm Cancel',noKeep:'No, keep it',cancelDone:'Booking cancelled',reasonFirst:'Please type the reason first',save:'Save',savedTxt:'Saved',photoClick:'Tap photo to see all pictures',male:'Male',female:'Female',today:'Today',reason:'Reason'},
+hinglish:{search:'Paas ki shop, service dhundo',banner1:'Aaj ka slot,',banner2:'bina line ke',bannerSub:'Time book karke seedha jao',slotBook:'Slot Book Karo',recommended:'Recommended Shops',seeAll:'Sab Dekho',bookSlot:'Book Slot',openNow:'Open Now',reviews:'reviews',home:'Home',categories:'Categories',orders:'Orders',saved:'Saved',profile:'Profile',category:'Category',setting:'Setting',myShop:'My Shop',myBooking:'My Booking',favorite:'Favorite',history:'History',about:'About',logout:'Logout',logoutDone:'Logout ho gaya bhaiya',back:'Back',picTitle:'Profile pic chuno',picSub:'Jo pic pasand aaye uspe click karo, wahi lag jayegi',services:'Services',dateChoose:'Date chuno',clockTitle:'Round clock me time set karo',firstHour:'Pehle ghanta chuno',nowMinute:'Ab minute chuno',againHour:'Ghanta phir se',note:'Note likho',confirmSlot:'Confirm Slot',language:'Language',color:'Color',notification:'Notification',location:'Location',on:'On',myShopEmpty:'Abhi tumhari koi shop nahi hai.',addShop:'Apni Shop Jodo',shopSoon:'Shop jodne wala page jald aayega',aboutText:'Paas ki shop ka slot bina line ke book karo.',callWa:'Call / WhatsApp',cancel:'Cancel',upcoming:'Upcoming',cancelled:'Cancelled',noBooking:'Koi booking nahi',noHistory:'Koi history nahi',noFav:'Abhi koi favorite nahi, shop pe dil dabao',noShop:'Koi shop nahi mili',shops:'Shops',favShops:'Favorite Shops',congrats:'Congratulations!',slotBooked:'Slot book ho gayi!',reach:'Time pe chale jao, 10 minute pehle pahuchna.',myBookingSee:'My Booking Dekho',backHome:'Back to Home',cancelWhy:'Cancel kyun kar rahe ho?',reasonPh:'Reason type karo, jaise time nahi hai, kaam aa gaya',confirmCancel:'Confirm Cancel',noKeep:'Nahi, rehne do',cancelDone:'Booking cancel ho gayi',reasonFirst:'Bhaiya pehle reason type karo',save:'Save',savedTxt:'Save ho gaya',photoClick:'Photo pe click karo, saari pic khulegi',male:'Male',female:'Female',today:'Aaj',reason:'Reason'},
+kn:{search:'ಹತ್ತಿರದ ಅಂಗಡಿ, ಸೇವೆ ಹುಡುಕಿ',banner1:'ಇಂದಿನ ಸ್ಲಾಟ್,',banner2:'ಸಾಲು ಇಲ್ಲದೆ',bannerSub:'ಸಮಯ ಬುಕ್ ಮಾಡಿ ನೇರವಾಗಿ ಹೋಗಿ',slotBook:'ಸ್ಲಾಟ್ ಬುಕ್ ಮಾಡಿ',recommended:'ಶಿಫಾರಸು ಮಾಡಿದ ಅಂಗಡಿಗಳು',seeAll:'ಎಲ್ಲಾ ನೋಡಿ',bookSlot:'ಸ್ಲಾಟ್ ಬುಕ್',openNow:'ಈಗ ತೆರೆದಿದೆ',reviews:'ವಿಮರ್ಶೆಗಳು',home:'ಮನೆ',categories:'ವರ್ಗಗಳು',orders:'ಆರ್ಡರ್‌ಗಳು',saved:'ಉಳಿಸಿದ',profile:'ಪ್ರೊಫೈಲ್',category:'ವರ್ಗ',setting:'ಸೆಟ್ಟಿಂಗ್',myShop:'ನನ್ನ ಅಂಗಡಿ',myBooking:'ನನ್ನ ಬುಕಿಂಗ್',favorite:'ಮೆಚ್ಚಿನ',history:'ಇತಿಹಾಸ',about:'ಬಗ್ಗೆ',logout:'ಲಾಗ್ ಔಟ್',logoutDone:'ಲಾಗ್ ಔಟ್ ಆಯಿತು',back:'ಹಿಂದೆ',picTitle:'ಪ್ರೊಫೈಲ್ ಚಿತ್ರ ಆರಿಸಿ',picSub:'ಇಷ್ಟವಾದ ಚಿತ್ರ ಒತ್ತಿ, ಅದೇ ಆಗುತ್ತದೆ',services:'ಸೇವೆಗಳು',dateChoose:'ದಿನಾಂಕ ಆರಿಸಿ',clockTitle:'ಗಡಿಯಾರದಲ್ಲಿ ಸಮಯ ಇಡಿ',firstHour:'ಮೊದಲು ಗಂಟೆ ಆರಿಸಿ',nowMinute:'ಈಗ ನಿಮಿಷ ಆರಿಸಿ',againHour:'ಗಂಟೆ ಮತ್ತೆ',note:'ಟಿಪ್ಪಣಿ ಬರೆಯಿರಿ',confirmSlot:'ಸ್ಲಾಟ್ ಖಚಿತಪಡಿಸಿ',language:'ಭಾಷೆ',color:'ಬಣ್ಣ',notification:'ಅಧಿಸೂಚನೆ',location:'ಸ್ಥಳ',on:'ಆನ್',myShopEmpty:'ನಿಮಗೆ ಇನ್ನೂ ಅಂಗಡಿ ಇಲ್ಲ.',addShop:'ನಿಮ್ಮ ಅಂಗಡಿ ಸೇರಿಸಿ',shopSoon:'ಅಂಗಡಿ ಸೇರಿಸುವ ಪುಟ ಶೀಘ್ರದಲ್ಲೇ',aboutText:'ಸಾಲು ಇಲ್ಲದೆ ಹತ್ತಿರದ ಅಂಗಡಿಯ ಸ್ಲಾಟ್ ಬುಕ್ ಮಾಡಿ.',callWa:'ಕರೆ / WhatsApp',cancel:'ರದ್ದು',upcoming:'ಮುಂಬರುವ',cancelled:'ರದ್ದಾಗಿದೆ',noBooking:'ಬುಕಿಂಗ್ ಇಲ್ಲ',noHistory:'ಇತಿಹಾಸ ಇಲ್ಲ',noFav:'ಮೆಚ್ಚಿನ ಇಲ್ಲ, ಅಂಗಡಿಯ ಹೃದಯ ಒತ್ತಿ',noShop:'ಅಂಗಡಿ ಸಿಗಲಿಲ್ಲ',shops:'ಅಂಗಡಿಗಳು',favShops:'ಮೆಚ್ಚಿನ ಅಂಗಡಿಗಳು',congrats:'ಅಭಿನಂದನೆಗಳು!',slotBooked:'ಸ್ಲಾಟ್ ಬುಕ್ ಆಯಿತು!',reach:'10 ನಿಮಿಷ ಮುಂಚೆ ತಲುಪಿ.',myBookingSee:'ನನ್ನ ಬುಕಿಂಗ್ ನೋಡಿ',backHome:'ಮನೆಗೆ ಹಿಂತಿರುಗಿ',cancelWhy:'ಯಾಕೆ ರದ್ದು ಮಾಡುತ್ತಿದ್ದೀರಿ?',reasonPh:'ಕಾರಣ ಬರೆಯಿರಿ',confirmCancel:'ರದ್ದು ಖಚಿತಪಡಿಸಿ',noKeep:'ಬೇಡ, ಇರಲಿ',cancelDone:'ಬುಕಿಂಗ್ ರದ್ದಾಯಿತು',reasonFirst:'ಮೊದಲು ಕಾರಣ ಬರೆಯಿರಿ',save:'ಉಳಿಸಿ',savedTxt:'ಉಳಿಸಲಾಗಿದೆ',photoClick:'ಎಲ್ಲಾ ಚಿತ್ರಗಳಿಗೆ ಫೋಟೋ ಒತ್ತಿ',male:'ಪುರುಷ',female:'ಮಹಿಳೆ',today:'ಇಂದು',reason:'ಕಾರಣ'},
+te:{search:'దగ్గరి షాపు, సేవ వెతకండి',banner1:'ఈరోజు స్లాట్,',banner2:'లైన్ లేకుండా',bannerSub:'సమయం బుక్ చేసి నేరుగా వెళ్లండి',slotBook:'స్లాట్ బుక్ చేయండి',recommended:'సిఫార్సు షాపులు',seeAll:'అన్నీ చూడండి',bookSlot:'స్లాట్ బుక్',openNow:'ఇప్పుడు తెరిచి ఉంది',reviews:'సమీక్షలు',home:'హోమ్',categories:'వర్గాలు',orders:'ఆర్డర్లు',saved:'సేవ్ చేసినవి',profile:'ప్రొఫైల్',category:'వర్గం',setting:'సెట్టింగ్',myShop:'నా షాపు',myBooking:'నా బుకింగ్',favorite:'ఇష్టమైనది',history:'చరిత్ర',about:'గురించి',logout:'లాగ్ అవుట్',logoutDone:'లాగ్ అవుట్ అయింది',back:'వెనుకకు',picTitle:'ప్రొఫైల్ చిత్రం ఎంచుకోండి',picSub:'నచ్చిన చిత్రం నొక్కండి',services:'సేవలు',dateChoose:'తేదీ ఎంచుకోండి',clockTitle:'గడియారంలో సమయం పెట్టండి',firstHour:'ముందు గంట ఎంచుకోండి',nowMinute:'ఇప్పుడు నిమిషాలు ఎంచుకోండి',againHour:'గంట మళ్లీ',note:'నోట్ రాయండి',confirmSlot:'స్లాట్ ఖరారు చేయండి',language:'భాష',color:'రంగు',notification:'నోటిఫికేషన్',location:'ప్రదేశం',on:'ఆన్',myShopEmpty:'మీకు ఇంకా షాపు లేదు.',addShop:'మీ షాపు చేర్చండి',shopSoon:'షాపు చేర్చే పేజీ త్వరలో',aboutText:'లైన్ లేకుండా దగ్గరి షాపు స్లాట్ బుక్ చేయండి.',callWa:'కాల్ / WhatsApp',cancel:'రద్దు',upcoming:'రాబోయేది',cancelled:'రద్దైంది',noBooking:'బుకింగ్ లేదు',noHistory:'చరిత్ర లేదు',noFav:'ఇష్టమైనవి లేవు, గుండె నొక్కండి',noShop:'షాపు దొరకలేదు',shops:'షాపులు',favShops:'ఇష్టమైన షాపులు',congrats:'అభినందనలు!',slotBooked:'స్లాట్ బుక్ అయింది!',reach:'10 నిమిషాలు ముందు చేరండి.',myBookingSee:'నా బుకింగ్ చూడండి',backHome:'హోమ్‌కి వెళ్లండి',cancelWhy:'ఎందుకు రద్దు చేస్తున్నారు?',reasonPh:'కారణం రాయండి',confirmCancel:'రద్దు ఖరారు',noKeep:'వద్దు, ఉంచండి',cancelDone:'బుకింగ్ రద్దైంది',reasonFirst:'ముందు కారణం రాయండి',save:'సేవ్',savedTxt:'సేవ్ అయింది',photoClick:'అన్ని చిత్రాలకు ఫోటో నొక్కండి',male:'పురుషుడు',female:'స్త్రీ',today:'ఈరోజు',reason:'కారణం'},
+ta:{search:'அருகிலுள்ள கடை, சேவை தேடுங்கள்',banner1:'இன்றைய ஸ்லாட்,',banner2:'வரிசை இல்லாமல்',bannerSub:'நேரம் முன்பதிவு செய்து நேராக செல்லுங்கள்',slotBook:'ஸ்லாட் முன்பதிவு',recommended:'பரிந்துரை கடைகள்',seeAll:'அனைத்தும் பார்',bookSlot:'ஸ்லாட் முன்பதிவு',openNow:'இப்போது திறந்துள்ளது',reviews:'மதிப்புரைகள்',home:'முகப்பு',categories:'வகைகள்',orders:'ஆர்டர்கள்',saved:'சேமித்தவை',profile:'சுயவிவரம்',category:'வகை',setting:'அமைப்பு',myShop:'என் கடை',myBooking:'என் முன்பதிவு',favorite:'பிடித்தது',history:'வரலாறு',about:'பற்றி',logout:'வெளியேறு',logoutDone:'வெளியேறிவிட்டீர்கள்',back:'பின்',picTitle:'சுயவிவர படம் தேர்வு',picSub:'பிடித்த படத்தை தட்டுங்கள்',services:'சேவைகள்',dateChoose:'தேதி தேர்வு',clockTitle:'கடிகாரத்தில் நேரம் வைக்கவும்',firstHour:'முதலில் மணி தேர்வு',nowMinute:'இப்போது நிமிடம் தேர்வு',againHour:'மணி மீண்டும்',note:'குறிப்பு எழுதுங்கள்',confirmSlot:'ஸ்லாட் உறுதி',language:'மொழி',color:'நிறம்',notification:'அறிவிப்பு',location:'இடம்',on:'ஆன்',myShopEmpty:'உங்களுக்கு இன்னும் கடை இல்லை.',addShop:'உங்கள் கடை சேர்க்கவும்',shopSoon:'கடை சேர்க்கும் பக்கம் விரைவில்',aboutText:'வரிசை இல்லாமல் அருகிலுள்ள கடை ஸ்லாட் முன்பதிவு செய்யுங்கள்.',callWa:'அழைப்பு / WhatsApp',cancel:'ரத்து',upcoming:'வரவிருக்கும்',cancelled:'ரத்தானது',noBooking:'முன்பதிவு இல்லை',noHistory:'வரலாறு இல்லை',noFav:'பிடித்தது இல்லை, இதயத்தை தட்டுங்கள்',noShop:'கடை கிடைக்கவில்லை',shops:'கடைகள்',favShops:'பிடித்த கடைகள்',congrats:'வாழ்த்துகள்!',slotBooked:'ஸ்லாட் முன்பதிவு ஆனது!',reach:'10 நிமிடம் முன் செல்லுங்கள்.',myBookingSee:'என் முன்பதிவு பார்',backHome:'முகப்புக்கு செல்',cancelWhy:'ஏன் ரத்து செய்கிறீர்கள்?',reasonPh:'காரணம் எழுதுங்கள்',confirmCancel:'ரத்து உறுதி',noKeep:'வேண்டாம், இருக்கட்டும்',cancelDone:'முன்பதிவு ரத்தானது',reasonFirst:'முதலில் காரணம் எழுதுங்கள்',save:'சேமி',savedTxt:'சேமிக்கப்பட்டது',photoClick:'எல்லா படங்களுக்கும் போட்டோ தட்டுங்கள்',male:'ஆண்',female:'பெண்',today:'இன்று',reason:'காரணம்'},
+ml:{search:'അടുത്തുള്ള കട, സേവനം തിരയുക',banner1:'ഇന്നത്തെ സ്ലോട്ട്,',banner2:'ക്യൂ ഇല്ലാതെ',bannerSub:'സമയം ബുക്ക് ചെയ്ത് നേരെ പോകുക',slotBook:'സ്ലോട്ട് ബുക്ക് ചെയ്യുക',recommended:'ശുപാർശ കടകൾ',seeAll:'എല്ലാം കാണുക',bookSlot:'സ്ലോട്ട് ബുക്ക്',openNow:'ഇപ്പോൾ തുറന്നിരിക്കുന്നു',reviews:'അവലോകനങ്ങൾ',home:'ഹോം',categories:'വിഭാഗങ്ങൾ',orders:'ഓർഡറുകൾ',saved:'സേവ് ചെയ്തവ',profile:'പ്രൊഫൈൽ',category:'വിഭാഗം',setting:'ക്രമീകരണം',myShop:'എന്റെ കട',myBooking:'എന്റെ ബുക്കിംഗ്',favorite:'ഇഷ്ടപ്പെട്ടത്',history:'ചരിത്രം',about:'കുറിച്ച്',logout:'ലോഗ് ഔട്ട്',logoutDone:'ലോഗ് ഔട്ട് ആയി',back:'പിന്നിലേക്ക്',picTitle:'പ്രൊഫൈൽ ചിത്രം തിരഞ്ഞെടുക്കുക',picSub:'ഇഷ്ടപ്പെട്ട ചിത്രം തൊടുക',services:'സേവനങ്ങൾ',dateChoose:'തീയതി തിരഞ്ഞെടുക്കുക',clockTitle:'ക്ലോക്കിൽ സമയം വെക്കുക',firstHour:'ആദ്യം മണിക്കൂർ തിരഞ്ഞെടുക്കുക',nowMinute:'ഇപ്പോൾ മിനിറ്റ് തിരഞ്ഞെടുക്കുക',againHour:'മണിക്കൂർ വീണ്ടും',note:'കുറിപ്പ് എഴുതുക',confirmSlot:'സ്ലോട്ട് ഉറപ്പാക്കുക',language:'ഭാഷ',color:'നിറം',notification:'അറിയിപ്പ്',location:'സ്ഥലം',on:'ഓൺ',myShopEmpty:'നിങ്ങൾക്ക് ഇതുവരെ കടയില്ല.',addShop:'നിങ്ങളുടെ കട ചേർക്കുക',shopSoon:'കട ചേർക്കുന്ന പേജ് ഉടൻ',aboutText:'ക്യൂ ഇല്ലാതെ അടുത്തുള്ള കട സ്ലോട്ട് ബുക്ക് ചെയ്യുക.',callWa:'വിളിക്കുക / WhatsApp',cancel:'റദ്ദാക്കുക',upcoming:'വരാനിരിക്കുന്നത്',cancelled:'റദ്ദാക്കി',noBooking:'ബുക്കിംഗ് ഇല്ല',noHistory:'ചരിത്രം ഇല്ല',noFav:'ഇഷ്ടപ്പെട്ടത് ഇല്ല, ഹൃദയം തൊടുക',noShop:'കട കിട്ടിയില്ല',shops:'കടകൾ',favShops:'ഇഷ്ടപ്പെട്ട കടകൾ',congrats:'അഭിനന്ദനങ്ങൾ!',slotBooked:'സ്ലോട്ട് ബുക്ക് ആയി!',reach:'10 മിനിറ്റ് മുമ്പ് എത്തുക.',myBookingSee:'എന്റെ ബുക്കിംഗ് കാണുക',backHome:'ഹോമിലേക്ക്',cancelWhy:'എന്തുകൊണ്ട് റദ്ദാക്കുന്നു?',reasonPh:'കാരണം എഴുതുക',confirmCancel:'റദ്ദാക്കൽ ഉറപ്പാക്കുക',noKeep:'വേണ്ട, ഇരിക്കട്ടെ',cancelDone:'ബുക്കിംഗ് റദ്ദാക്കി',reasonFirst:'ആദ്യം കാരണം എഴുതുക',save:'സേവ്',savedTxt:'സേവ് ആയി',photoClick:'എല്ലാ ചിത്രങ്ങൾക്കും ഫോട്ടോ തൊടുക',male:'പുരുഷൻ',female:'സ്ത്രീ',today:'ഇന്ന്',reason:'കാരണം'},
+hi:{search:'पास की दुकान, सेवा खोजो',banner1:'आज का स्लॉट,',banner2:'बिना लाइन के',bannerSub:'समय बुक करके सीधा जाओ',slotBook:'स्लॉट बुक करो',recommended:'सुझाई दुकानें',seeAll:'सब देखो',bookSlot:'स्लॉट बुक करो',openNow:'अभी खुला है',reviews:'समीक्षाएँ',home:'होम',categories:'श्रेणियाँ',orders:'ऑर्डर',saved:'सहेजे',profile:'प्रोफ़ाइल',category:'श्रेणी',setting:'सेटिंग',myShop:'मेरी दुकान',myBooking:'मेरी बुकिंग',favorite:'पसंदीदा',history:'इतिहास',about:'बारे में',logout:'लॉगआउट',logoutDone:'लॉगआउट हो गया',back:'वापस',picTitle:'प्रोफ़ाइल तस्वीर चुनो',picSub:'जो तस्वीर पसंद आए उसे दबाओ',services:'सेवाएँ',dateChoose:'तारीख चुनो',clockTitle:'गोल घड़ी में समय लगाओ',firstHour:'पहले घंटा चुनो',nowMinute:'अब मिनट चुनो',againHour:'घंटा फिर से',note:'नोट लिखो',confirmSlot:'स्लॉट पक्का करो',language:'भाषा',color:'रंग',notification:'सूचना',location:'स्थान',on:'चालू',myShopEmpty:'अभी तुम्हारी कोई दुकान नहीं है।',addShop:'अपनी दुकान जोड़ो',shopSoon:'दुकान जोड़ने वाला पेज जल्द आएगा',aboutText:'पास की दुकान का स्लॉट बिना लाइन के बुक करो।',callWa:'कॉल / WhatsApp',cancel:'रद्द करो',upcoming:'आने वाली',cancelled:'रद्द',noBooking:'कोई बुकिंग नहीं',noHistory:'कोई इतिहास नहीं',noFav:'कोई पसंदीदा नहीं, दिल दबाओ',noShop:'कोई दुकान नहीं मिली',shops:'दुकानें',favShops:'पसंदीदा दुकानें',congrats:'बधाई हो!',slotBooked:'स्लॉट बुक हो गई!',reach:'10 मिनट पहले पहुँचना।',myBookingSee:'मेरी बुकिंग देखो',backHome:'होम पर वापस',cancelWhy:'रद्द क्यों कर रहे हो?',reasonPh:'कारण लिखो, जैसे समय नहीं है',confirmCancel:'रद्द पक्का करो',noKeep:'नहीं, रहने दो',cancelDone:'बुकिंग रद्द हो गई',reasonFirst:'पहले कारण लिखो',save:'सहेजो',savedTxt:'सहेज हो गया',photoClick:'सारी तस्वीरों के लिए फोटो दबाओ',male:'पुरुष',female:'महिला',today:'आज',reason:'कारण'},
+mr:{search:'जवळचे दुकान, सेवा शोधा',banner1:'आजचा स्लॉट,',banner2:'रांगेशिवाय',bannerSub:'वेळ बुक करून थेट जा',slotBook:'स्लॉट बुक करा',recommended:'शिफारस दुकाने',seeAll:'सर्व पहा',bookSlot:'स्लॉट बुक करा',openNow:'आता उघडे आहे',reviews:'पुनरावलोकने',home:'होम',categories:'श्रेणी',orders:'ऑर्डर',saved:'जतन केलेले',profile:'प्रोफाइल',category:'श्रेणी',setting:'सेटिंग',myShop:'माझे दुकान',myBooking:'माझे बुकिंग',favorite:'आवडते',history:'इतिहास',about:'बद्दल',logout:'लॉगआउट',logoutDone:'लॉगआउट झाले',back:'मागे',picTitle:'प्रोफाइल फोटो निवडा',picSub:'आवडलेला फोटो दाबा',services:'सेवा',dateChoose:'तारीख निवडा',clockTitle:'गोल घड्याळात वेळ लावा',firstHour:'आधी तास निवडा',nowMinute:'आता मिनिटे निवडा',againHour:'तास पुन्हा',note:'नोंद लिहा',confirmSlot:'स्लॉट निश्चित करा',language:'भाषा',color:'रंग',notification:'सूचना',location:'ठिकाण',on:'चालू',myShopEmpty:'तुमचे अजून दुकान नाही.',addShop:'तुमचे दुकान जोडा',shopSoon:'दुकान जोडण्याचे पान लवकरच',aboutText:'रांगेशिवाय जवळच्या दुकानाचा स्लॉट बुक करा.',callWa:'कॉल / WhatsApp',cancel:'रद्द करा',upcoming:'येणारे',cancelled:'रद्द',noBooking:'बुकिंग नाही',noHistory:'इतिहास नाही',noFav:'आवडते नाही, हृदय दाबा',noShop:'दुकान सापडले नाही',shops:'दुकाने',favShops:'आवडती दुकाने',congrats:'अभिनंदन!',slotBooked:'स्लॉट बुक झाला!',reach:'10 मिनिटे आधी पोहोचा.',myBookingSee:'माझे बुकिंग पहा',backHome:'होमवर परत',cancelWhy:'रद्द का करत आहात?',reasonPh:'कारण लिहा',confirmCancel:'रद्द निश्चित करा',noKeep:'नको, राहू द्या',cancelDone:'बुकिंग रद्द झाले',reasonFirst:'आधी कारण लिहा',save:'जतन करा',savedTxt:'जतन झाले',photoClick:'सर्व फोटोंसाठी फोटो दाबा',male:'पुरुष',female:'महिला',today:'आज',reason:'कारण'}};
+let extra={
+en:{bookNow:'Book Now',token:'Token No.',tokenEntry:'Entry only on showing this token at the shop'},
+hinglish:{bookNow:'Book Now',token:'Token No.',tokenEntry:'Shop pe ye token dikhane se hi entry milegi'},
+kn:{bookNow:'ಈಗ ಬುಕ್ ಮಾಡಿ',token:'ಟೋಕನ್ ಸಂಖ್ಯೆ',tokenEntry:'ಅಂಗಡಿಯಲ್ಲಿ ಈ ಟೋಕನ್ ತೋರಿಸಿದರೆ ಮಾತ್ರ ಪ್ರವೇಶ'},
+te:{bookNow:'ఇప్పుడు బుక్ చేయండి',token:'టోకెన్ నంబర్',tokenEntry:'షాపులో ఈ టోకెన్ చూపిస్తేనే ప్రవేశం'},
+ta:{bookNow:'இப்போது முன்பதிவு',token:'டோக்கன் எண்',tokenEntry:'கடையில் இந்த டோக்கனை காட்டினால் மட்டுமே நுழைவு'},
+ml:{bookNow:'ഇപ്പോൾ ബുക്ക് ചെയ്യുക',token:'ടോക്കൺ നമ്പർ',tokenEntry:'കടയിൽ ഈ ടോക്കൺ കാണിച്ചാൽ മാത്രം പ്രവേശനം'},
+hi:{bookNow:'अभी बुक करो',token:'टोकन नंबर',tokenEntry:'दुकान पर यह टोकन दिखाने से ही प्रवेश मिलेगा'},
+mr:{bookNow:'आता बुक करा',token:'टोकन नंबर',tokenEntry:'दुकानात हा टोकन दाखवल्यावरच प्रवेश मिळेल'}};
+for(let k in extra)Object.assign(T[k],extra[k]);
+let langs=[['en','English'],['hinglish','Hinglish'],['kn','ಕನ್ನಡ (Kannada)'],['te','తెలుగు (Telugu)'],['ta','தமிழ் (Tamil)'],['ml','മലയാളം (Malayalam)'],['hi','हिंदी (Hindi)'],['mr','मराठी (Marathi)']];
+let lang=localStorage.lang||'en',L=T[lang],tempLang=lang,tempColor=localStorage.color||'#c9a86a';
+let profilePics=['baal_rang_wala.jpg','bindi_wali.jpg','chashma_wala.jpg','chashma_wali.jpg','chote_baal_wala.jpg','choti_wali.jpg','clean_shave_wala.jpg','dadi_wala.jpg','dupatta_wali.jpg','ghunghrale_baal_wali.jpg','hansne_wala.jpg','hoodie_wala.jpg','hoodie_wali.jpg','jacket_wala.jpg','kaan_bali_wala.jpg','kurta_wala.jpg','lambe_baal_wali.jpg','moonch_wala.jpg','pagdi_wala.jpg','ponytail_wali.jpg','style_wala.jpg','style_wali.jpg','topi_wala.jpg','topi_wali.jpg'];
+let categories=[['Clinic','cat_clinic.jpg'],['Cutting Shop','cat_cutting_shop.jpg'],['Cycle','cat_cycle.jpg'],['Hotel','cat_hotel.jpg'],['Lawyer','cat_lawyer.jpg'],['Mechanic','cat_mechanic.jpg'],['More','cat_more.jpg'],['Beauty Parlour','cat_beauty_parlour.jpg'],['Bike','cat_bike.jpg'],['Bus','cat_bus.jpg'],['Cake','cat_cake.jpg'],['Car','cat_car.jpg'],['Repair','cat_repair.jpg'],['Restaurant','cat_restaurant.jpg'],['Salon','cat_salon.jpg'],['School','cat_school.jpg'],['Spa','cat_spa.jpg'],['Tailor','cat_tailor.jpg'],['Tuition','cat_tuition.jpg']];
+let shops=[
+{name:'Perfect Fit Tailor',cat:'Tailor',img:'perfect_fit_tailor.jpg',rate:'4.6',rev:'128',place:'MG Road • 0.8 km',svc:[['Kurta Silai',499],['Pant Silai',399],['Alteration',149]]},
+{name:'Style Studio Salon',cat:'Salon',img:'style_studio_salon.jpg',rate:'4.7',rev:'210',place:'Linking Road • 1.5 km',svc:[['Haircut',249],['Beard',99],['Facial',699]]},
+{name:'City Care Clinic',cat:'Clinic',img:'city_care_clinic.jpg',rate:'4.8',rev:'340',place:'MG Road • 1.1 km',svc:[['Doctor Checkup',300],['Blood Test',499]]},
+{name:'Beauty Parlour',cat:'Beauty Parlour',img:'beauty_parlour.jpg',rate:'4.7',rev:'156',place:'MG Road • 0.9 km',svc:[['Facial',599],['Threading',50],['Mehndi',299]]},
+{name:'Cake Bakery',cat:'Cake',img:'cake_bakery.jpg',rate:'4.6',rev:'98',place:'MG Road • 0.6 km',svc:[['Birthday Cake',499],['Pastry',80]]},
+{name:'Hotel',cat:'Hotel',img:'hotel.jpg',rate:'4.5',rev:'265',place:'MG Road • 2.0 km',svc:[['Room Book',1499],['Table Book',0]]},
+{name:'Relax Spa',cat:'Spa',img:'relax_spa.jpg',rate:'4.6',rev:'87',place:'City Mall • 1.8 km',svc:[['Massage',799],['Steam',399]]},
+{name:'Mechanic',cat:'Mechanic',img:'mechanic.jpg',rate:'4.6',rev:'143',place:'MG Road • 0.7 km',svc:[['Bike Service',499],['Puncture',100]]}];
+let cur,curSvc,selDate='',cancelIdx=-1,bookings=JSON.parse(localStorage.b||'[]'),favs=JSON.parse(localStorage.f||'[]');
+let hour=11,minute=0,ampm='AM',mode='h',time='',myPic=localStorage.pic||'kurta_wala.jpg',curQ='';
+function drawCats(){let h=categories.map(c=>`<div class="cat" onclick="go('home');render('${c[0]}')"><img src="${c[1]}">${c[0]}</div>`).join('');cats.innerHTML=h;catGrid.innerHTML=h}
+function drawPics(){picGrid.innerHTML=profilePics.map(p=>`<img src="${p}" class="${p==myPic?'sel':''}" onclick="pickPic('${p}')">`).join('')}
+function pickPic(p){myPic=p;localStorage.pic=p;document.querySelectorAll('.mainPic').forEach(e=>e.src=p);drawPics();go('home')}
+document.querySelectorAll('.mainPic').forEach(e=>e.src=myPic);
+function card(s){return `<div class="card"><div class="ph"><img src="${s.img}" onclick="openShop('${s.name}')">
+<span class="rate">★ ${s.rate}</span><span class="open">● ${L.openNow}</span>
+<span class="heart" onclick="toggleFav('${s.name}')">${favs.includes(s.name)?'♥':'♡'}</span></div>
+<section><b>${s.name}</b><div class="small">★ ${s.rate} (${s.rev} ${L.reviews})</div><div class="small">⌖ ${s.place}</div>
+<button class="book" onclick="openShop('${s.name}')">${L.bookSlot}</button></section></div>`}
+function render(q=''){curQ=q;shopTitle.innerText=q?q+' '+L.shops:L.recommended;
+shopGrid.innerHTML=shops.filter(s=>(s.name+s.cat).toLowerCase().includes(q.toLowerCase())).map(card).join('')||'<p>'+L.noShop+'</p>'}
+function toggleFav(n){favs=favs.includes(n)?favs.filter(x=>x!=n):[...favs,n];localStorage.f=JSON.stringify(favs);render(curQ)}
+function showFav(){go('home');document.querySelectorAll('.nav span').forEach(e=>e.classList.remove('act'));
+document.getElementById('nav-fav').classList.add('act');shopTitle.innerText=L.favShops;
+shopGrid.innerHTML=shops.filter(s=>favs.includes(s.name)).map(card).join('')||'<p>'+L.noFav+'</p>'}
+function showBookArea(){bookArea.style.display='block';bookNowBtn.style.display='none';
+setTimeout(()=>bookArea.scrollIntoView({behavior:'smooth'}),50)}
+function openShop(n){cur=shops.find(s=>s.name==n);curSvc=cur.svc[0];setMode('h');
+bookArea.style.display='none';bookNowBtn.style.display='block';
+detail.innerHTML=`<img src="${cur.img}" style="width:100%;height:200px;object-fit:cover;border-radius:16px">
+<h2>${cur.name}</h2><p class="small">★ ${cur.rate} (${cur.rev} ${L.reviews}) • ${cur.place}<br>9 AM - 9 PM • <span class="green">${L.openNow}</span></p>
+<button class="book" onclick="callShop()">${L.callWa}</button>`;
+svcs.innerHTML=cur.svc.map((s,i)=>`<div class="svc ${i?'':'sel'}" onclick="curSvc=['${s[0]}',${s[1]}];document.querySelectorAll('#svcs .svc').forEach(e=>e.classList.remove('sel'));this.classList.add('sel')"><span>${s[0]}</span><b>Rs ${s[1]}</b></div>`).join('');
+go('shop')}
+function buildDates(){let loc={en:'en-IN',hinglish:'en-IN',kn:'kn-IN',te:'te-IN',ta:'ta-IN',ml:'ml-IN',hi:'hi-IN',mr:'mr-IN'}[lang],h='';
+for(let i=0;i<7;i++){let d=new Date();d.setDate(d.getDate()+i);
+let val=d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+h+=`<div class="dcard ${i?'':'sel'}" onclick="selDate='${val}';document.querySelectorAll('.dcard').forEach(e=>e.classList.remove('sel'));this.classList.add('sel')"><span>${i?d.toLocaleDateString(loc,{weekday:'short'}):L.today}</span><b>${d.getDate()}</b><span>${d.toLocaleDateString(loc,{month:'short'})}</span></div>`;
+if(!i)selDate=val}dates.innerHTML=h}
+function drawClock(){time=hour+':'+String(minute).padStart(2,'0')+' '+ampm;timeTxt.innerText=time;
+modeTxt.innerText=mode=='h'?L.firstHour:L.nowMinute;
+hHand.style.transform=`rotate(${(hour%12)*30+minute*.5}deg)`;
+mHand.style.transform=`rotate(${minute*6}deg)`;
+document.querySelectorAll('.num').forEach((n,i)=>{let v=mode=='h'?hour:minute/5;if(v==0)v=12;n.classList.toggle('sel',i+1==v)})}
+function setMode(m){mode=m;drawClock()}
+function setAmpm(a){ampm=a;amBtn.classList.toggle('sel',a=='AM');pmBtn.classList.toggle('sel',a=='PM');drawClock()}
+function clockPick(e){let r=clock.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+let ang=(Math.atan2(x,-y)*180/Math.PI+360)%360;
+if(mode=='h'){hour=Math.round(ang/30)%12;if(hour==0)hour=12}else minute=Math.round(ang/6/5)*5%60;drawClock()}
+let clockEl=document.getElementById('clock');
+for(let i=1;i<=12;i++){let a=i*30*Math.PI/180,n=document.createElement('div');n.className='num';n.innerText=i;
+n.style.left=(115+88*Math.sin(a))+'px';n.style.top=(115-88*Math.cos(a))+'px';clockEl.appendChild(n)}
+clockEl.addEventListener('pointerdown',e=>{clockPick(e);clockEl.setPointerCapture(e.pointerId)});
+clockEl.addEventListener('pointermove',e=>{if(e.buttons)clockPick(e)});
+clockEl.addEventListener('pointerup',()=>{if(mode=='h')setMode('m')});
+function blast(){let c=document.getElementById('confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+let cols=['#0a8a7a','#ffeb3b','#e91e63','#2196f3','#ff9800','#9c27b0'],ps=[];
+for(let i=0;i<220;i++){let a=Math.random()*Math.PI*2,s=4+Math.random()*10;
+ps.push({x:c.width/2,y:c.height/2,vx:Math.cos(a)*s,vy:Math.sin(a)*s-4,w:6+Math.random()*7,h:8+Math.random()*8,r:Math.random()*3,vr:(Math.random()-.5)*.3,col:cols[i%6]})}
+let t=0;(function anim(){x.clearRect(0,0,c.width,c.height);
+ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.22;p.vx*=.99;p.r+=p.vr;
+x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.col;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});
+if(++t<170)requestAnimationFrame(anim);else x.clearRect(0,0,c.width,c.height)})()}
+function tokenHtml(b){return b.token?`<div class="token"><span>${L.token}</span><b>${b.token}</b><span>${L.tokenEntry}</span></div>`:''}
+function confirmBook(){let tn=(+localStorage.tokenNo||0)+1;localStorage.tokenNo=tn;
+let b={shop:cur.name,svc:curSvc[0],price:curSvc[1],date:selDate,time,note:note.value,status:'Upcoming',token:tn,id:'BK'+Date.now().toString().slice(-6)};
+bookings.unshift(b);localStorage.b=JSON.stringify(bookings);
+popTxt.innerHTML=`${L.slotBooked}<br><b>${b.shop}</b><br>${b.svc} • Rs ${b.price}<br>${b.date} • ${b.time}${tokenHtml(b)}${L.reach}`;
+bomb.style.display='grid';blast();setTimeout(blast,450);draw()}
+function askCancel(i){cancelIdx=i;reason.value='';
+cancelShop.innerText=bookings[i].shop+' • '+bookings[i].date+' • '+bookings[i].time;cancelPop.style.display='grid'}
+function confirmCancel(){if(!reason.value.trim()){alert(L.reasonFirst);return}
+bookings[cancelIdx].status='Cancelled';bookings[cancelIdx].reason=reason.value.trim();
+localStorage.b=JSON.stringify(bookings);cancelPop.style.display='none';draw();alert(L.cancelDone)}
+function draw(){let up=bookings.map((b,i)=>({b,i})).filter(x=>x.b.status!='Cancelled');
+bookList.innerHTML=up.length?up.map(({b,i})=>`<div class="svc" style="display:block"><b>${b.shop}</b>
+<span class="green">${L.upcoming}</span><br><span class="small">${b.svc} • ${b.date} • ${b.time} • Rs ${b.price}<br>ID ${b.id}</span>
+${tokenHtml(b)}
+<button class="book" onclick="callShop()">${L.callWa}</button>
+<button class="book red" onclick="askCancel(${i})">${L.cancel}</button></div>`).join(''):L.noBooking;
+historyList.innerHTML=bookings.length?bookings.map(b=>`<div class="svc" style="display:block"><b>${b.shop}</b>
+<span style="color:${b.status=='Cancelled'?'#e53935':'var(--c)'};font-weight:bold">${b.status=='Cancelled'?L.cancelled:L.upcoming}</span>
+<br><span class="small">${b.svc} • ${b.date} • ${b.time} • Rs ${b.price}<br>ID ${b.id}${b.token?'<br>'+L.token+' '+b.token:''}${b.reason?'<br>'+L.reason+': '+b.reason:''}</span></div>`).join(''):L.noHistory}
+function callShop(){location.href=confirm('OK = WhatsApp, Cancel = Call')?'https://wa.me/919876543210':'tel:9876543210'}
+function saveProfile(){dname.innerText=pname.value;saved.innerText=L.savedTxt}
+function doLogout(){localStorage.removeItem('loggedIn');location.href='index.html'}
+function openDrawer(){drawer.classList.add('open');shade.style.display='block'}
+function closeDrawer(){drawer.classList.remove('open');shade.style.display='none'}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+document.getElementById(id).classList.add('on');closeDrawer();scrollTo(0,0);
+if(id=='setting'){tempLang=lang;tempColor=localStorage.color||'#c9a86a';langList.style.display='none';swatches.style.display='none';drawLangList();setColor(tempColor)}
+document.querySelectorAll('.nav span').forEach(e=>e.classList.remove('act'));
+let n=document.getElementById('nav-'+id);if(n)n.classList.add('act')}
+function toggleBox(id){let e=document.getElementById(id);
+e.style.display=e.style.display=='none'?(id=='swatches'?'flex':'block'):'none'}
+function drawLangList(){langList.innerHTML=langs.map(x=>`<div class="svc ${x[0]==tempLang?'sel':''}" onclick="tempLang='${x[0]}';drawLangList();langList.style.display='none'"><span>${x[1]}</span><b>${x[0]==tempLang?'✓':''}</b></div>`).join('');
+langNow.innerText=(langs.find(x=>x[0]==tempLang)||[])[1]||''}
+function saveSettings(){lang=tempLang;localStorage.color=tempColor;applyLang();alert(L.savedTxt)}
+function applyLang(){L=T[lang];localStorage.lang=lang;tempLang=lang;
+document.querySelectorAll('[data-t]').forEach(e=>e.innerText=L[e.dataset.t]);
+searchBox.placeholder=L.search;note.placeholder=L.note;reason.placeholder=L.reasonPh;
+gender.innerHTML=`<option>${L.male}</option><option>${L.female}</option>`;
+drawLangList();drawCats();render(curQ);draw();buildDates();drawClock()}
+let colors=['#0a8a7a','#1565c0','#7b1fa2','#ef6c00','#e91e63','#111111','#c9a86a','#eed9b0'];
+let colorNames={'#0a8a7a':'Teal','#1565c0':'Blue','#7b1fa2':'Purple','#ef6c00':'Orange','#e91e63':'Pink','#111111':'Black','#c9a86a':'Cream','#eed9b0':'Lite Cream'};
+function hexRgb(h){return [1,3,5].map(i=>parseInt(h.substr(i,2),16)).join(',')}
+function setColor(c){tempColor=c;document.documentElement.style.setProperty('--c',c);
+document.documentElement.style.setProperty('--ct',c=='#eed9b0'?'#111':'#fff');
+document.body.style.backgroundImage=`linear-gradient(rgba(${hexRgb(c)},.10),rgba(${hexRgb(c)},.10)),url('background.jpg')`;
+colorNow.style.background=c;colorName.innerText=colorNames[c]||'Color';
+swatches.innerHTML=colors.map(x=>`<div class="sw ${x==c?'sel':''}" style="background:${x}" onclick="setColor('${x}');swatches.style.display='none'"></div>`).join('')}
+let LINK_BUSINESS='';
+let LINK_CLIENT='';
+let shareType='friend';
+function openShare(t){shareType=t;closeDrawer();
+shareTitle.innerText=t=='service'?'Share Your Service':'Share With Friend';
+serviceBoxes.style.display=t=='service'?'block':'none';
+shName.style.display=t=='service'?'none':'block';
+sharePop.style.display='grid'}
+function sendShare(){let m=shMobile.value.trim();let msg='';
+if(m.length<10){alert('Please enter mobile number');return}
+if(shareType=='service'){
+let shop=shShop.value.trim(),owner=shOwner.value.trim();
+if(!shop||!owner){alert('Please enter shop name and owner name');return}
+msg='Hi '+owner+' ji,\nMake your business easy with Quick Slots. Your customers at '+shop+' can book their slot from home, no crowd, no waiting, and your work will run on time.\nDownload the Business app and start today:'+(LINK_BUSINESS?'\n'+LINK_BUSINESS:'')+'\nThank you!';
+}else{
+let n=shName.value.trim();
+if(!n){alert('Please enter name');return}
+msg='Hi '+n+',\nI am using Quick Slots and it really saves my time. You can book your slot easily and skip the waiting.\nDownload it here:'+(LINK_CLIENT?'\n'+LINK_CLIENT:'')+'\nTry it once, you will like it!';
+}
+window.open('https://wa.me/91'+m+'?text='+encodeURIComponent(msg));
+sharePop.style.display='none'}
+drawPics();applyLang();setColor(tempColor);
+</script></body></html>

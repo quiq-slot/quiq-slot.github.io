@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;min-height:100vh;background:url('login_bg.jpg') no-repeat center top;background-size:cover;font-family:Arial;}
+.box{padding:34vh 20px 20px;}
+input,select{width:100%;height:40px;margin:4px 0;padding:0 12px;border:1px solid #999;border-radius:10px;background:rgba(255,255,255,.92);box-sizing:border-box;font-size:13px;font-weight:700;color:#000;}
+input::placeholder{font-size:13px;font-weight:700;color:#333;}
+.row{display:flex;gap:8px;}
+.row input{flex:1;}
+button{height:40px;border:0;border-radius:10px;background:#000;color:#fff;font-size:13px;font-weight:700;padding:0 14px;}
+.type{flex:1;background:rgba(255,255,255,.92);color:#000;border:1px solid #999;}
+.type.on{background:#000;color:#fff;}
+#login{width:100%;height:46px;margin-top:10px;font-size:15px;font-weight:700;}
+</style>
+</head>
+<body>
+<div class="box">
+<input id="name" placeholder="Name">
+<div class="row">
+<input id="mobile" type="tel" placeholder="Mobile Number">
+<button onclick="alert('OTP Sent: 1234')">Send OTP</button>
+</div>
+<input id="otp" type="number" placeholder="OTP">
+<select id="state"><option>Please Select Your State</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Delhi</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option><option>Jammu and Kashmir</option><option>Puducherry</option></select>
+<div class="row">
+<button class="type on" onclick="sel(this)">City</button>
+<button class="type" onclick="sel(this)">Village</button>
+</div>
+<input id="city" placeholder="Type Your City">
+<select id="prof">
+<option>Please Select Your Profession</option>
+<option>Student</option><option>Government Employee</option>
+<option>Private Employee</option><option>Business Owner</option>
+<option>Shop Owner</option><option>Doctor</option>
+<option>Teacher</option><option>Engineer</option>
+<option>Farmer</option><option>Driver</option>
+<option>Worker / Labour</option><option>Freelancer</option>
+<option>Homemaker</option><option>Retired</option>
+<option>Job Seeker</option><option>Other</option>
+</select>
+<button id="login" onclick="login()">Login</button>
+</div>
+<script>
+function sel(b){document.querySelectorAll('.type').forEach(x=>x.classList.remove('on'));b.classList.add('on');}
+function login(){
+if(document.getElementById('otp').value=='1234'){
+localStorage.loggedIn='yes';
+localStorage.userName=document.getElementById('name').value;
+localStorage.userMobile=document.getElementById('mobile').value;
+location.href='home.html';
+}
+else{alert('Wrong OTP');}
+}
+</script>
+</body>
+</html>
