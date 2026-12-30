@@ -1,0 +1,622 @@
+<!DOCTYPE html><html><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiq Slot Businesses</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{--theme:rgba(238,248,233,.88)}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:linear-gradient(var(--theme),var(--theme)),url('blank_doodle.png') center/cover fixed}
+.page{display:none;padding:10px 14px 72px;min-height:100vh}.active{display:block}
+#login{background:url('login_logo.png') top center/cover no-repeat;padding:385px 22px 24px}
+#home{background:linear-gradient(var(--theme),var(--theme)),url('bg_new.png') center/cover}
+#profile{background:linear-gradient(var(--theme),var(--theme)),url('profile_doodle.png') center/cover}
+#bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:none;padding:5px;gap:4px;z-index:9;border-top:2px solid #000}
+#bottom.show{display:flex}
+#bottom button{margin:0;padding:7px 1px;font-size:9px;border-radius:20px}
+.themeGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.themeGrid button{margin:0;padding:10px 4px;color:#000;border:2px solid #000;font-size:12px}
+h1,h2{text-align:center;margin:5px 0;font-size:17px}
+.topRow{display:flex;justify-content:space-between;align-items:center}
+.brand{font-family:Georgia,serif;font-style:italic;font-size:18px;font-weight:bold}
+.brand span{background:#000;color:#fff;padding:1px 6px;border-radius:9px;font-style:normal}
+.owner{font-weight:800;font-size:11px;border:2px solid #000;border-radius:20px;padding:3px 9px;background:rgba(255,255,255,.7)}
+.myShop{text-align:center;font-family:Georgia,serif;font-size:14px;font-weight:bold;letter-spacing:4px;text-transform:uppercase;margin-top:4px}
+.myShop:before,.myShop:after{content:"";display:inline-block;width:30px;height:2px;background:#000;vertical-align:middle;margin:0 7px;border-radius:3px}
+.shopName{text-align:center;font-family:Georgia,serif;font-size:31px;font-weight:700;letter-spacing:1px;line-height:1.15;margin-top:3px;color:#111}
+.logoLine{width:150px;height:2px;background:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);margin:5px auto 0;position:relative}
+.logoLine:after{content:"◆";position:absolute;left:50%;top:-9px;transform:translateX(-50%);font-size:11px;padding:0 5px}
+.logoLine2{display:none}
+.shopId{text-align:center;font-weight:800;font-size:13px;letter-spacing:2px;margin:7px 0 2px}
+.ratingSmall{display:inline-block;font-weight:800;font-size:10px;border:2px solid #000;border-radius:20px;padding:2px 7px;background:rgba(255,255,255,.7);margin:3px 0 4px}
+.addrPlain{text-align:center;font-weight:800;font-size:12px;line-height:1.3;margin:2px 0}
+.days{display:flex;gap:3px;margin-top:4px}
+.day{flex:1;text-align:center;font-weight:800;font-size:10px;padding:4px 0;border:2px solid #000;border-radius:8px;background:#fff6dd;color:#000}
+.day.closed{background:#d93636;color:#fff}
+.box{border-bottom:2px solid #000;padding:6px 3px;margin:5px 0;font-weight:800;font-size:12px;word-break:break-word}
+input,select,textarea{width:100%;border:0;background:transparent;font-size:14px;font-weight:800;outline:0;margin-top:2px}
+button{width:100%;background:#000;color:#fff;border:0;border-radius:30px;padding:11px;font-weight:bold;margin-top:9px}
+.link{background:none;color:#000;text-decoration:underline}.msg{text-align:center;font-weight:bold;margin-top:9px}
+.redMsg{color:#d93636;font-weight:800;font-size:11px;margin-top:2px;min-height:13px}
+.otpRow{display:flex;gap:7px;align-items:flex-end}
+.otpRow .box{margin:5px 0}
+.otpNum{flex:1.25}.otpCode{flex:.85}
+.otpRow button{flex:1;margin:0 0 5px;padding:9px 2px;font-size:11px;white-space:nowrap}
+.locked{opacity:.35;pointer-events:none}
+#mapBox{height:230px;border:2px solid #000;border-radius:12px;margin-top:7px;z-index:1}
+.bigPin{font-size:42px;line-height:42px;text-align:center;background:none;border:0}
+#mapFull{display:none;position:fixed;inset:0;background:#fff;z-index:50;flex-direction:column}
+#mapFull.open{display:flex}
+#locMsg{display:none;background:#d93636;color:#fff;font-weight:800;font-size:14px;text-align:center;padding:12px;line-height:1.4}
+#locMsg button{background:#fff;color:#d93636;width:auto;padding:7px 18px;margin-top:7px}
+#fullMapHolder{flex:1;min-height:0}
+#fullMapHolder #mapBox{height:100%;border:0;border-radius:0;margin:0}
+#mapFull .mapBtns{display:flex;gap:8px;padding:10px;background:#fff}
+#mapFull .mapBtns button{margin:0}
+#cam,#prev{display:none}
+#prev,#cam{width:100%;height:170px;object-fit:cover;border-radius:12px;margin-top:7px}
+.two{display:flex;gap:10px}.two .box{flex:1}
+.pic{display:block;width:100%;height:135px;object-fit:cover;border-radius:14px;border:2px solid #000}
+.book{border:2px solid #000;border-radius:10px;padding:6px 9px;margin:5px 0;font-weight:800;font-size:12px;line-height:1.4;background:rgba(255,255,255,.7)}
+.book b{font-size:13px}
+.book a{color:#000}
+.tag{background:#000;color:#fff;padding:1px 7px;border-radius:20px;font-size:10px}
+.stars{font-size:22px;text-align:center;letter-spacing:3px}
+.rate{text-align:center;font-weight:800;font-size:14px}
+.stats{display:flex;gap:4px;text-align:center;margin-top:5px}
+.stats div{flex:1;border:2px solid #000;border-radius:10px;padding:5px 1px;font-weight:800;font-size:9px;line-height:1.25;background:rgba(255,255,255,.75)}
+.stats b{font-size:14px;display:block}
+.open{text-align:center;font-weight:800;font-size:13px;margin:4px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2e9e4f;margin-right:6px}
+#cardBack,#shareBack,#contactBack,#serviceBack,#themeBack{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;padding:40px 26px}
+#contactBack{z-index:30}
+#card,#shareCard,#contactCard,#serviceCard,#themeCard{background:#fffdf4;border:3px solid #000;border-radius:18px;padding:14px;max-height:85vh;overflow:auto}
+#card h2,#shareCard h2,#contactCard h2,#serviceCard h2,#themeCard h2{margin:0 0 8px}
+.tok{border:2px solid #000;border-radius:10px;padding:7px 10px;margin:5px 0;font-weight:800;font-size:13px;background:#fff6dd;line-height:1.5}
+.tok a{color:#000;font-size:15px}
+.shareBtn{background:#1faa55}
+.moreBtn{padding:8px;font-size:12px}
+.servLine{display:flex;gap:10px;border-bottom:2px solid #000;padding:4px 2px;align-items:center}
+.servLine .sName{flex:1;min-width:0}
+.servLine .sPrice{width:82px;border-left:2px solid #000;padding-left:8px}
+.servLine .sPrice input{text-align:right}
+.halfRow{display:flex;gap:12px;align-items:flex-start}
+.halfCol{flex:1;min-width:0}
+.halfCol button{margin:5px 0 8px;padding:10px 4px;font-size:12px}
+.servShow{font-weight:800;font-size:13px;word-break:break-word}
+.servShow div{display:flex;justify-content:space-between;gap:8px;border-bottom:2px solid #000;padding:7px 3px}
+.servShow span:last-child{white-space:nowrap}
+body.dark{color:#fff}
+body.dark .shopName{color:#fff}
+body.dark .brand span{background:#fff;color:#000}
+body.dark .myShop:before,body.dark .myShop:after{background:#666}
+body.dark .logoLine{background:linear-gradient(90deg,transparent,#666 30%,#666 70%,transparent)}
+body.dark .box,body.dark .servLine,body.dark .servShow div{border-color:#666}
+body.dark .servLine .sPrice{border-color:#666}
+body.dark input,body.dark select,body.dark textarea{color:#fff}
+body.dark option{color:#000}
+body.dark input::placeholder,body.dark textarea::placeholder{color:#bbb}
+body.dark button{background:#fff;color:#000}
+body.dark button.shareBtn{background:#1faa55;color:#fff}
+body.dark .link{background:none;color:#fff}
+body.dark #bottom{background:#111;border-top-color:#666}
+body.dark .owner,body.dark .ratingSmall,body.dark .book,body.dark .stats div{background:rgba(0,0,0,.75);border-color:#666;color:#fff}
+body.dark .book a,body.dark .tok a{color:#fff}
+body.dark .day{background:#222;color:#fff;border-color:#666}
+body.dark .day.closed{background:#d93636;color:#fff}
+body.dark .tag{background:#fff;color:#000}
+body.dark .pic,body.dark #mapBox{border-color:#666}
+body.dark #card,body.dark #shareCard,body.dark #contactCard,body.dark #serviceCard,body.dark #themeCard{background:#111;color:#fff;border-color:#666}
+body.dark .tok{background:#222;border-color:#666}
+body.dark .themeGrid button{border-color:#666}
+</style></head><body>
+
+<div id="mapFull">
+<div id="locMsg">📍 Location is OFF<br>Please turn ON your phone location and allow permission<br><button onclick="myLocation()">Try Again</button></div>
+<div id="fullMapHolder"></div>
+<div class="mapBtns">
+<button onclick="myLocation()">📍 My Location</button>
+<button class="shareBtn" onclick="closeFullMap()">Set Point</button>
+</div></div>
+
+<div id="cardBack" onclick="if(event.target==this)closeCard()">
+<div id="card"><h2 id="cardTitle">Finish</h2><div id="cardList"></div>
+<button onclick="closeCard()">Close</button></div></div>
+
+<div id="contactBack" onclick="if(event.target==this)closeContact()">
+<div id="contactCard"><h2 id="contactNum">Number</h2>
+<button class="shareBtn" onclick="doWhats()">WhatsApp</button>
+<button onclick="doCall()">📞 Call</button>
+<button onclick="closeContact()">Close</button></div></div>
+
+<div id="shareBack" onclick="if(event.target==this)closeShare()">
+<div id="shareCard"><h2>Share with Client</h2>
+<div class="box">Client Name<input id="shareName" placeholder="Example: Rahul"></div>
+<div class="box">Client Mobile Number<input id="shareMob" maxlength="10" inputmode="tel" placeholder="10 digit number"></div>
+<button class="shareBtn" onclick="sendShare()">Share Now</button>
+<div class="msg" id="shareMsg"></div>
+<button onclick="closeShare()">Close</button></div></div>
+
+<div id="serviceBack" onclick="if(event.target==this)closeService()">
+<div id="serviceCard"><h2>What Services Do You Offer?</h2>
+<div id="serviceList"></div>
+<button class="moreBtn" id="moreServiceBtn" onclick="addServiceLine('serviceList','servEdit','moreServiceBtn')">+ Add 1 More Service</button>
+<div class="msg" id="serviceMsg"></div>
+<button class="shareBtn" onclick="saveServices()">Save</button>
+<button onclick="closeService()">Close</button></div></div>
+
+<div id="themeBack" onclick="if(event.target==this)closeTheme()">
+<div id="themeCard"><h2>Appearance</h2>
+<div class="themeGrid" id="themeGrid"></div>
+<button onclick="closeTheme()">Close</button></div></div>
+
+<div id="bottom">
+<button onclick="show('home')">My Shop</button>
+<button onclick="show('profile')">Profile</button>
+<button onclick="show('help')">Help</button>
+<button onclick="show('support')">Support</button>
+<button onclick="show('login')">Logout</button>
+<button onclick="openTheme()">Appearance</button></div>
+
+<div id="login" class="page active">
+<div class="box">Shop ID<input id="lId" placeholder="Example: Q32P089" oninput="checkIdCase()"><div class="redMsg" id="idRed"></div></div>
+<div class="box">Shop Name<input id="lBiz" placeholder="example: pride tailor" oninput="checkNameCase()"><div class="redMsg" id="nameRed"></div></div>
+<div class="otpRow">
+<div class="box otpNum">Shop Number<input id="lMob" maxlength="10" inputmode="tel" placeholder="10 digit"></div>
+<div class="box otpCode">OTP<input id="otp" maxlength="6" inputmode="numeric" placeholder="OTP"></div>
+<button onclick="sendOtp()">Send OTP</button>
+</div>
+<button onclick="login()">Login</button><div class="msg" id="lMsg"></div>
+<button class="link" onclick="show('new')">New User? Click here</button></div>
+
+<div id="new" class="page"><div class="brand">Quiq <span>Slot</span></div><h1>New User</h1>
+<div class="box">Business Type<select id="bType" onchange="updateExample()"></select></div>
+<div class="box">Business Name<input id="bName" placeholder="example: pride salon"></div>
+<div class="box">What Services Do You Offer? Write Here (Optional)
+<div id="newServiceList"><div class="servLine"><input class="sName servNew" placeholder="example: haircut"><div class="sPrice"><input class="priceNew" inputmode="numeric" placeholder="₹ Price"></div></div></div>
+<button class="moreBtn" id="moreNewBtn" onclick="addServiceLine('newServiceList','servNew','moreNewBtn')">+ Add 1 More Service</button></div>
+<div class="box">Owner Name<input id="bOwner" placeholder="example: mohammed"></div>
+<div class="otpRow">
+<div class="box otpNum">Mobile<input id="bMob" maxlength="10" inputmode="tel" placeholder="10 digit"></div>
+<div class="box otpCode">OTP<input id="bOtp" maxlength="6" inputmode="numeric" placeholder="OTP"></div>
+<button id="bOtpBtn" onclick="newOtp()">Send OTP</button>
+</div>
+<div class="msg" id="otpMsg"></div>
+<div id="afterOtp" class="locked">
+<div class="box">Email<input id="bEmail" type="email" placeholder="your@email.com"></div>
+<div class="box">Full Address<textarea id="bAddr"></textarea></div>
+<div class="box">Pincode<input id="bPin" maxlength="6" inputmode="numeric" placeholder="Example: 560032"></div>
+<div class="box">Set Location on Map
+<div id="mapHome"><div id="mapBox" onclick="openFullMap()"></div></div>
+<button type="button" onclick="openFullMap()">🗺 Open Big Map</button>
+<div id="mapText" style="margin-top:5px">Tap on the map to set your shop point</div></div>
+<h2>Shop Timing</h2>
+<div class="box">Weekly Days, Tap to Mark<div class="days" id="dayPick"></div>
+<div style="margin-top:5px;font-size:11px">Cream = Open, Red = Closed</div></div>
+<div class="two"><div class="box">Opening<input type="time" id="oTime" value="10:00"></div><div class="box">Closing<input type="time" id="cTime" value="21:00"></div></div>
+<div class="two"><div class="box">Lunch Start<input type="time" id="lStart" value="13:00"></div><div class="box">Lunch End<input type="time" id="lEnd" value="14:00"></div></div>
+<div class="box">Live Shop Photo / Banner<video id="cam" autoplay playsinline></video><img id="prev">
+<button id="camBtn" onclick="openCam()">Open Camera</button>
+<button id="takeBtn" onclick="take()" style="display:none">Take Photo</button></div>
+<button onclick="submitBiz()">Approve My Business</button><div class="msg" id="bMsg"></div>
+</div></div>
+
+<div id="home" class="page">
+<div class="topRow"><div class="brand">Quiq <span>Slot</span></div><div class="owner" id="hOwnerTop">Owner: -</div></div>
+<div class="myShop">My Shop</div>
+<div class="shopName" id="hBizTop">-</div>
+<div class="logoLine"></div><div class="logoLine2"></div>
+<div class="shopId" id="hShopId">Shop ID: -</div>
+<div class="ratingSmall">★ 4.8 (126)</div>
+<img class="pic" id="hPic" src="clinic.png">
+<div class="open"><span class="dot"></span>Shop Open Now</div>
+<div class="addrPlain" id="hAddrTop">-</div>
+<div class="days" id="dayShow"></div>
+<div class="stats">
+<div onclick="openCard('today')"><b>2</b>Today Slot</div>
+<div onclick="openCard('finish')"><b>1</b>Finish</div>
+<div onclick="openCard('pending')"><b>1</b>Pending</div>
+<div><b>86</b>Month Finish</div>
+<div><b>248</b>Total Finish</div></div>
+<button class="shareBtn" onclick="openShare()">Share with Client</button>
+<h2>My Bookings</h2>
+<div class="box">Today Total Slot: 2</div>
+<div class="book"><b>Slot 1 • Today 4:00 PM • T33</b> <span class="tag">Finish</span><br>Test Customer 1 • General Checkup • <a href="#" onclick="openContact('9876543210');return false">98765 43210</a></div>
+<div class="book"><b>Slot 2 • Today 5:00 PM • T34</b> <span class="tag">Pending</span><br>Test Customer 2 • General Checkup • <a href="#" onclick="openContact('9876543211');return false">98765 43211</a></div>
+<div class="book"><b>Slot 1 • Tomorrow 11:00 AM • T35</b> <span class="tag">Booked</span><br>Test Customer 3 • General Checkup • <a href="#" onclick="openContact('9876543212');return false">98765 43212</a></div>
+<h2>Shop Detail</h2>
+<div class="halfRow">
+<div class="halfCol">
+<div class="box">Shop Name<div id="hBiz">-</div></div>
+<div class="box">Shop ID<div id="hId">-</div></div>
+<div class="box">Owner Name<div id="hOwner">-</div></div>
+<div class="box">Mobile<div id="hMob">-</div></div>
+<div class="box">Email<div id="hEmail">-</div></div>
+<div class="box">Address<div id="hAddr">-</div></div>
+<div class="box">Pincode<div id="hPin">-</div></div>
+<div class="box">Location<div id="hLoc">-</div></div>
+<div class="box">Shop Timing<div id="hTime">10:00 AM - 9:00 PM</div></div>
+<div class="box">Lunch Break<div id="hLunch">1:00 PM - 2:00 PM</div></div>
+<div class="box">Weekly Holiday<div id="hHol">No Holiday</div></div>
+</div>
+<div class="halfCol">
+<button onclick="openService()">Add My Services</button>
+<div class="servShow" id="hWork">-</div>
+</div>
+</div></div>
+
+<div id="profile" class="page"><div class="brand">Quiq <span>Slot</span></div><h1>Profile</h1>
+<div class="shopId" id="pShopId">Shop ID: -</div>
+<img class="pic" id="pPic" src="clinic.png">
+<div class="open"><span class="dot"></span>Shop Open Now</div>
+<div class="stars">★★★★★</div>
+<div class="rate">4.8 Rating • 126 Reviews</div>
+<div class="stats">
+<div><b>2</b>Today Slot</div>
+<div><b>248</b>Total Booking</div>
+<div><b>4.8</b>Rating</div></div>
+<div class="halfRow">
+<div class="halfCol">
+<div class="box">Business<div id="pBiz">-</div></div>
+<div class="box">Shop ID<div id="pId">-</div></div>
+<div class="box">Owner Name<div id="pName">-</div></div>
+<div class="box">Mobile<div id="pMob">-</div></div>
+<div class="box">Email<div id="pEmail">-</div></div>
+<div class="box">Address<div id="pAddr">-</div></div>
+<div class="box">Pincode<div id="pPin">-</div></div>
+<div class="box">Location<div id="pLoc">-</div></div>
+<div class="box">Shop Timing<div id="pTime">10:00 AM - 9:00 PM</div></div>
+<div class="box">Lunch Break<div id="pLunch">1:00 PM - 2:00 PM</div></div>
+<div class="box">Weekly Holiday<div id="pHol">No Holiday</div></div>
+</div>
+<div class="halfCol">
+<button onclick="openService()">Add My Services</button>
+<div class="servShow" id="pWork">-</div>
+</div>
+</div></div>
+
+<div id="help" class="page"><div class="brand">Quiq <span>Slot</span></div><h1>Help</h1>
+<div class="book"><b>How can I see my bookings?</b><br>Tap Today Slot, Finish or Pending on My Shop page.</div>
+<div class="book"><b>What is a token?</b><br>T33, T34 is the number of every slot. The customer will tell you this number.</div>
+<div class="book"><b>How do I send the app to a client?</b><br>Tap Share with Client, enter name and number, then tap Share Now. WhatsApp will open.</div>
+<div class="book"><b>My shop details are wrong?</b><br>Write to us in Support and we will correct it. Editing is not available.</div></div>
+
+<div id="support" class="page"><div class="brand">Quiq <span>Slot</span></div><h1>Support</h1>
+<div class="box">Shop Name<div id="sShop">-</div></div>
+<div class="box">Shop ID<div id="sId">-</div></div>
+<div class="box">Owner Name<div id="sOwner">-</div></div>
+<div class="box">Mobile<div id="sMob">-</div></div>
+<div class="box">Write your problem<textarea id="sMsg" rows="5" placeholder="Write here"></textarea></div>
+<button id="sBtn" onclick="sendSupport()">Send</button><div class="msg" id="sOut"></div></div>
+
+<script>
+function $(i){return document.getElementById(i)}
+function fill(id,s){s.split(",").forEach(function(x){var o=document.createElement("option");o.text=x;$(id).add(o)})}
+fill("bType","Salon,Barber,Beauty Parlour,Clinic,Dental Clinic,Hospital,Pharmacy,Tailor,Boutique,Function Hall,Banquet Hall,Hotel,Restaurant,Cafe,Bakery,Sweet Shop,Kirana Shop,General Store,Mobile Shop,Mobile Repair,Electronics,Computer Repair,Bike Repair,Car Repair,Car Wash,Tyre Shop,Gym,Yoga,Dance Class,Music Class,Tuition,Coaching,School,College,Driving School,Photo Studio,Printing,Xerox,Laundry,Dry Clean,Plumber,Electrician,Carpenter,Painter,Hardware,Furniture,Jewellery,Clothing,Shoes,Turf,Sports Ground,Cinema,Spa,Massage,Pet Shop,Vet Clinic,Travel,Real Estate,Other");
+var serviceExample={
+"Salon":"haircut","Barber":"haircut","Beauty Parlour":"facial","Clinic":"general checkup","Dental Clinic":"teeth cleaning","Hospital":"doctor appointment","Pharmacy":"medicine order","Tailor":"stitching","Boutique":"dress stitching","Function Hall":"hall booking","Banquet Hall":"hall booking","Hotel":"room booking","Restaurant":"table booking","Cafe":"table booking","Bakery":"cake order","Sweet Shop":"sweet order","Kirana Shop":"grocery order","General Store":"item order","Mobile Shop":"mobile service","Mobile Repair":"screen repair","Electronics":"tv repair","Computer Repair":"laptop repair","Bike Repair":"bike service","Car Repair":"car service","Car Wash":"car wash","Tyre Shop":"puncture repair","Gym":"monthly membership","Yoga":"yoga class","Dance Class":"dance class","Music Class":"music class","Tuition":"tuition class","Coaching":"coaching class","School":"admission enquiry","College":"admission enquiry","Driving School":"driving class","Photo Studio":"photo shoot","Printing":"printing work","Xerox":"xerox work","Laundry":"clothes wash","Dry Clean":"dry clean","Plumber":"tap repair","Electrician":"fan repair","Carpenter":"door repair","Painter":"house painting","Hardware":"item order","Furniture":"sofa repair","Jewellery":"gold jewellery","Clothing":"dress trial","Shoes":"shoes trial","Turf":"turf booking","Sports Ground":"ground booking","Cinema":"movie ticket","Spa":"massage","Massage":"massage","Pet Shop":"pet grooming","Vet Clinic":"pet checkup","Travel":"car booking","Real Estate":"house visit","Other":"your service"
+};
+function currentServiceExample(){
+ return "example: "+(serviceExample[$("bType").value]||"your service");
+}
+function updateExample(){
+ $("bName").placeholder="example: pride "+$("bType").value.toLowerCase();
+ document.querySelectorAll(".servNew").forEach(function(x){x.placeholder=currentServiceExample()});
+}
+updateExample();
+var sent=false,newSent=false,verified=false,pic="",stream=null,type="Clinic",ownerName="",shopName="",shopAddr="",shopId="",shopPin="",shopLoc="",contactMob="",services=[];
+var map=null,marker=null,mapIsFull=false;
+function initMap(){
+ if(map||typeof L=="undefined")return;
+ map=L.map("mapBox").setView([12.2958,76.6394],15);
+ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
+ map.on("click",function(e){if(mapIsFull)setPin(e.latlng.lat,e.latlng.lng)});
+}
+function openFullMap(){
+ initMap();
+ if(mapIsFull)return;
+ mapIsFull=true;
+ $("fullMapHolder").appendChild($("mapBox"));
+ $("mapFull").classList.add("open");
+ setTimeout(function(){
+  if(map){map.invalidateSize();var c=map.getCenter();setPin(c.lat,c.lng)}
+  myLocation();
+ },150);
+}
+function closeFullMap(){
+ mapIsFull=false;
+ $("mapHome").appendChild($("mapBox"));
+ $("mapFull").classList.remove("open");
+ setTimeout(function(){if(map)map.invalidateSize()},100);
+ if(!shopLoc)$("mapText").textContent="Tap on the map to set your shop point";
+}
+function setPin(lat,lng){
+ shopLoc=lat.toFixed(5)+", "+lng.toFixed(5);
+ if(marker)marker.setLatLng([lat,lng]);
+ else{
+  var icon=L.divIcon({className:"bigPin",html:"📍",iconSize:[42,42],iconAnchor:[21,40]});
+  marker=L.marker([lat,lng],{draggable:true,icon:icon}).addTo(map);
+  marker.on("dragend",function(){var p=marker.getLatLng();setPin(p.lat,p.lng)});
+ }
+ $("mapText").textContent="Shop point set: "+shopLoc;
+}
+function myLocation(){
+ initMap();
+ if(!navigator.geolocation){
+  $("locMsg").style.display="block";
+  $("bMsg").textContent="Location is OFF. Please turn ON location";
+  return;
+ }
+ navigator.geolocation.getCurrentPosition(function(p){
+  $("locMsg").style.display="none";
+  map.setView([p.coords.latitude,p.coords.longitude],17);
+  setPin(p.coords.latitude,p.coords.longitude);
+ },function(){
+  $("locMsg").style.display="block";
+  $("bMsg").textContent="Location is OFF. Please turn ON location";
+ },{timeout:8000});
+}
+function newOtp(){
+ if(verified)return;
+ if(!newSent){
+  if(!okMob($("bMob").value)){$("otpMsg").textContent="Please enter a valid 10 digit number";return}
+  newSent=true;$("bOtpBtn").textContent="Verify";
+  $("otpMsg").textContent="Testing OTP: 123456";
+ }else{
+  if($("bOtp").value!="123456"){$("otpMsg").textContent="Wrong OTP";return}
+  verified=true;$("bOtpBtn").textContent="Verified ✓";$("bOtpBtn").disabled=true;
+  $("bMob").disabled=true;$("bOtp").disabled=true;
+  $("otpMsg").textContent="Number verified ✓";
+  $("afterOtp").classList.remove("locked");
+  setTimeout(function(){initMap();if(map)map.invalidateSize()},100);
+ }
+}
+try{services=JSON.parse(localStorage.getItem("services")||"[]")}catch(e){services=[]}
+services=services.map(function(s){return typeof s=="string"?{n:s,p:""}:s});
+function storeServices(){try{localStorage.setItem("services",JSON.stringify(services))}catch(e){}}
+function shopRecord(mob){
+ try{return JSON.parse(localStorage.getItem("shops")||"{}")[mob]||null}catch(e){return null}
+}
+function makeShopId(mob,name,pin,owner){
+ try{
+  var map2=JSON.parse(localStorage.getItem("shops")||"{}");
+  if(map2[mob])return map2[mob].id;
+  var n=parseInt(localStorage.getItem("shopCount")||"0")+1;
+  localStorage.setItem("shopCount",n);
+  var num=n<1000?("00"+n).slice(-3):String(n);
+  var id="Q"+pin.slice(-2)+name.trim().charAt(0).toUpperCase()+num;
+  map2[mob]={id:id,name:name.toLowerCase(),owner:owner.toLowerCase(),pin:pin};
+  localStorage.setItem("shops",JSON.stringify(map2));
+  return id;
+ }catch(e){return "Q"+pin.slice(-2)+name.trim().charAt(0).toUpperCase()+"001"}
+}
+function drawShopId(){
+ var t=shopId?shopId:"-";
+ $("hShopId").textContent="Shop ID: "+t;
+ $("pShopId").textContent="Shop ID: "+t;
+ $("hId").textContent=$("pId").textContent=$("sId").textContent=t;
+ if(shopPin)$("hPin").textContent=$("pPin").textContent=shopPin;
+ if(shopLoc)$("hLoc").textContent=$("pLoc").textContent=shopLoc;
+}
+var themes=[
+["Pista Green","rgba(238,248,233,.88)","#eef8e9"],
+["Green","rgba(232,248,232,.88)","#e8f8e8"],
+["Purple","rgba(243,238,253,.88)","#f3eefd"],
+["Cream","rgba(255,250,235,.90)","#fffaeb"],
+["Pink","rgba(255,240,245,.88)","#fff0f5"],
+["Red","rgba(255,238,238,.88)","#ffeeee"],
+["Coffee","rgba(248,241,233,.90)","#f8f1e9"],
+["Magenta","rgba(252,240,248,.88)","#fcf0f8"],
+["Grey","rgba(242,242,242,.90)","#f2f2f2"],
+["Gold","rgba(255,248,220,.90)","#fff8dc"],
+["Orange","rgba(255,243,230,.88)","#fff3e6"],
+["Blue","rgba(235,244,255,.88)","#ebf4ff"],
+["Black","rgba(0,0,0,.94)","#000000"],
+["White","rgba(255,255,255,.94)","#ffffff"]
+];
+function setTheme(c,name){
+ document.documentElement.style.setProperty("--theme",c);
+ document.body.classList.toggle("dark",name=="Black");
+ try{localStorage.setItem("theme",c);localStorage.setItem("themeName",name||"")}catch(e){}
+}
+try{
+ var savedTheme=localStorage.getItem("theme"),savedName=localStorage.getItem("themeName");
+ if(savedTheme&&themes.some(function(t){return t[1]==savedTheme}))setTheme(savedTheme,savedName);
+}catch(e){}
+themes.forEach(function(t){
+ var b=document.createElement("button");b.textContent=t[0];b.style.background=t[2];
+ if(t[0]=="Black")b.style.color="#fff";
+ b.onclick=function(){setTheme(t[1],t[0]);closeTheme()};
+ $("themeGrid").appendChild(b);
+});
+function openTheme(){$("themeBack").style.display="block"}
+function closeTheme(){$("themeBack").style.display="none"}
+var dayNames=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var dayShort=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var openDays=[true,true,true,true,true,true,true];
+var cards={
+ today:{t:"Today Slot • 2",list:[["Slot 1","T33 • 4:00 PM","9876543210"],["Slot 2","T34 • 5:00 PM","9876543211"]]},
+ finish:{t:"Finish • 1",list:[["Slot 1","T33 • 4:00 PM","9876543210"]]},
+ pending:{t:"Pending • 1",list:[["Slot 2","T34 • 5:00 PM","9876543211"]]}
+};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function drawServices(){
+ var html=services.length?services.map(function(s){return "<div><span>"+esc(s.n)+"</span><span>"+(s.p?"₹"+esc(s.p):"")+"</span></div>"}).join(""):"-";
+ $("hWork").innerHTML=html;$("pWork").innerHTML=html;
+}
+function makeServiceLine(cls,name,price){
+ var d=document.createElement("div");d.className="servLine";
+ var inp=document.createElement("input");inp.className="sName "+cls;inp.placeholder=currentServiceExample();inp.value=name||"";
+ var pd=document.createElement("div");pd.className="sPrice";
+ var pin=document.createElement("input");pin.className=cls=="servNew"?"priceNew":"priceEdit";pin.inputMode="numeric";pin.placeholder="₹ Price";pin.value=price||"";
+ pd.appendChild(pin);d.appendChild(inp);d.appendChild(pd);return d;
+}
+function addServiceLine(listId,cls,btnId){
+ var list=$(listId);
+ if(list.querySelectorAll(".sName").length>=30){$(btnId).textContent="Maximum 30 Services";return}
+ var d=makeServiceLine(cls,"","");list.appendChild(d);d.querySelector("input").focus();
+ if(list.querySelectorAll(".sName").length>=30)$(btnId).textContent="Maximum 30 Services";
+}
+function collectServices(cls){
+ var names=document.querySelectorAll("."+cls),prices=document.querySelectorAll(cls=="servNew"?".priceNew":".priceEdit"),out=[];
+ names.forEach(function(x,i){if(x.value.trim())out.push({n:x.value.trim(),p:prices[i].value.replace(/[^0-9]/g,"")})});
+ return out.slice(0,30);
+}
+function openService(){
+ $("serviceList").innerHTML="";
+ var list=services.length?services:[{n:"",p:""}];
+ list.forEach(function(s){$("serviceList").appendChild(makeServiceLine("servEdit",s.n,s.p))});
+ $("moreServiceBtn").textContent=services.length>=30?"Maximum 30 Services":"+ Add 1 More Service";
+ $("serviceMsg").textContent="";$("serviceBack").style.display="block";
+}
+function closeService(){$("serviceBack").style.display="none"}
+function saveServices(){services=collectServices("servEdit");storeServices();drawServices();closeService()}
+function openCard(k){
+ $("cardTitle").textContent=cards[k].t;
+ $("cardList").innerHTML=cards[k].list.map(function(x){
+  return '<div class="tok">'+x[0]+' • '+x[1]+'<br>📞 <a href="#" onclick="openContact(\''+x[2]+'\');return false">'+x[2]+'</a></div>';
+ }).join("");
+ $("cardBack").style.display="block";
+}
+function closeCard(){$("cardBack").style.display="none"}
+function openContact(m){contactMob=m;$("contactNum").textContent=m;$("contactBack").style.display="block"}
+function closeContact(){$("contactBack").style.display="none"}
+function doCall(){location.href="tel:"+contactMob}
+function doWhats(){
+ var shop=shopName?shopName:$("hBizTop").textContent;
+ var msg="Hello, I am speaking from "+shop+". I wanted to talk about your slot.";
+ window.open("https://wa.me/91"+contactMob+"?text="+encodeURIComponent(msg),"_blank");
+}
+function openShare(){$("shareBack").style.display="block";$("shareMsg").textContent=""}
+function closeShare(){$("shareBack").style.display="none"}
+function sendShare(){
+ var name=$("shareName").value.trim(),m=$("shareMob").value;
+ if(!name){$("shareMsg").textContent="Please enter client name";return}
+ if(!okMob(m)){$("shareMsg").textContent="Please enter a valid 10 digit number";return}
+ var msg="Hi "+name+",\n\nGreat news! Your waiting days are over. We are happy to introduce Quiq Slot for you.\n\nNow book your slot easily, no more waiting!\n\nDownload the app here: [App link coming soon]\n\nYour time matters.\nQuiq Slot";
+ window.open("https://wa.me/91"+m+"?text="+encodeURIComponent(msg),"_blank");
+}
+function drawDays(){
+ $("dayPick").innerHTML="";$("dayShow").innerHTML="";
+ dayShort.forEach(function(d,i){
+  var a=document.createElement("div");a.className="day"+(openDays[i]?"":" closed");a.textContent=d;
+  a.onclick=function(){openDays[i]=!openDays[i];drawDays()};
+  $("dayPick").appendChild(a);
+  var b=document.createElement("div");b.className="day"+(openDays[i]?"":" closed");b.textContent=d;
+  $("dayShow").appendChild(b);
+ });
+}
+drawDays();drawServices();drawShopId();
+function show(id){
+ document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active")});
+ $(id).classList.add("active");
+ $("bottom").className=["home","profile","help","support"].indexOf(id)>=0?"show":"";
+ $("sShop").textContent=$("hBiz").textContent;
+ $("sOwner").textContent=$("hOwner").textContent;
+ $("sMob").textContent=$("hMob").textContent;
+ drawShopId();
+ var img=pic?pic:(type=="Tailor"?"tailor.png":type=="Salon"?"salon.png":"clinic.png");
+ $("hPic").src=img;$("pPic").src=img;scrollTo(0,0);
+ if(id=="new")setTimeout(function(){initMap();if(map)map.invalidateSize()},100);
+}
+function okMob(m){return /^[6-9][0-9]{9}$/.test(m)}
+function checkIdCase(){
+ var bad=/[a-z]/.test($("lId").value);
+ $("idRed").textContent=bad?"Please enter big letters":"";
+ return !bad;
+}
+function checkNameCase(){
+ var bad=/[A-Z]/.test($("lBiz").value);
+ $("nameRed").textContent=bad?"Please enter small letters":"";
+ return !bad;
+}
+function checkLoginDetails(){
+ if(!checkIdCase()||!checkNameCase())return false;
+ if(!$("lId").value.trim()||!$("lBiz").value.trim()){$("lMsg").textContent="Please fill all details";return false}
+ if(!okMob($("lMob").value)){$("lMsg").textContent="Please enter a valid 10 digit number";return false}
+ var rec=shopRecord($("lMob").value);
+ if(rec&&(rec.id!=$("lId").value.trim()||rec.name!=$("lBiz").value.trim().toLowerCase())){
+  $("lMsg").textContent="Please enter your own registered details. Using another shop's details is not allowed. Strict action may be taken.";
+  return false;
+ }
+ return true;
+}
+function sendOtp(){
+ if(!checkLoginDetails())return;
+ sent=true;$("lMsg").textContent="Testing OTP: 123456";
+}
+function login(){
+ if(!checkLoginDetails())return;
+ if(!sent){$("lMsg").textContent="Please tap Send OTP first";return}
+ if($("otp").value!="123456"){$("lMsg").textContent="Wrong OTP";return}
+ var rec=shopRecord($("lMob").value);
+ shopId=$("lId").value.trim();
+ shopName=rec?rec.name:$("lBiz").value.trim().toLowerCase();
+ ownerName=rec?rec.owner:ownerName;
+ if(rec)shopPin=rec.pin;
+ $("hBizTop").textContent=$("hBiz").textContent=$("pBiz").textContent=shopName;
+ if(shopAddr)$("hAddrTop").textContent=shopAddr;
+ $("hMob").textContent=$("pMob").textContent=$("lMob").value;
+ $("hOwnerTop").textContent="Owner: "+(ownerName?ownerName:"-");
+ $("hOwner").textContent=$("pName").textContent=ownerName?ownerName:"-";
+ drawServices();drawShopId();show("home");
+}
+function sendSupport(){
+ var problem=$("sMsg").value.trim();
+ if(!problem){$("sOut").textContent="Please write your problem first";return}
+ $("sBtn").disabled=true;$("sBtn").textContent="Sending...";$("sOut").textContent="";
+ fetch("https://formsubmit.co/ajax/quiqslot@gmail.com",{
+  method:"POST",
+  headers:{"Content-Type":"application/json","Accept":"application/json"},
+  body:JSON.stringify({
+   _subject:"Quiq Slot Support - "+$("sId").textContent+" - "+$("sShop").textContent,
+   Shop:$("sShop").textContent,
+   Shop_ID:$("sId").textContent,
+   Owner:$("sOwner").textContent,
+   Mobile:$("sMob").textContent,
+   Problem:problem
+  })
+ }).then(function(r){return r.json()}).then(function(){
+  $("sOut").textContent="Sent. We will reply soon.";$("sMsg").value="";
+ }).catch(function(){
+  $("sOut").textContent="Not sent. Please check internet and try again.";
+ }).finally(function(){
+  $("sBtn").disabled=false;$("sBtn").textContent="Send";
+ });
+}
+function openCam(){
+ navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(function(s){
+  stream=s;$("cam").srcObject=s;$("cam").style.display="block";
+  $("prev").style.display="none";$("camBtn").style.display="none";$("takeBtn").style.display="block";
+ }).catch(function(){$("bMsg").textContent="Please allow camera"});
+}
+function take(){
+ var c=document.createElement("canvas");c.width=$("cam").videoWidth;c.height=$("cam").videoHeight;
+ c.getContext("2d").drawImage($("cam"),0,0);pic=c.toDataURL("image/jpeg",.85);
+ $("prev").src=pic;$("prev").style.display="block";$("cam").style.display="none";
+ $("takeBtn").style.display="none";$("camBtn").style.display="block";$("camBtn").textContent="Take Again";
+ stream.getTracks().forEach(function(t){t.stop()});
+}
+function submitBiz(){
+ if(!verified){$("bMsg").textContent="Please verify your mobile number first";return}
+ if(!$("bName").value||!$("bOwner").value||!$("bAddr").value){$("bMsg").textContent="Fill all details";return}
+ if(!okMob($("bMob").value)){$("bMsg").textContent="Enter valid number";return}
+ if($("bEmail").value.indexOf("@")<1){$("bMsg").textContent="Enter valid email";return}
+ if(!/^[0-9]{6}$/.test($("bPin").value)){$("bMsg").textContent="Enter valid 6 digit pincode";return}
+ if(!shopLoc){$("bMsg").textContent="Please set your shop point on the map";return}
+ if(!pic){$("bMsg").textContent="Take live shop photo";return}
+ type=$("bType").value;ownerName=$("bOwner").value.trim().toLowerCase();shopName=$("bName").value.trim().toLowerCase();shopAddr=$("bAddr").value;shopPin=$("bPin").value;
+ shopId=makeShopId($("bMob").value,shopName,shopPin,ownerName);
+ services=collectServices("servNew");storeServices();drawServices();
+ $("hBizTop").textContent=$("hBiz").textContent=$("pBiz").textContent=shopName;
+ $("hOwnerTop").textContent="Owner: "+ownerName;
+ $("hOwner").textContent=$("pName").textContent=ownerName;
+ $("hMob").textContent=$("pMob").textContent=$("bMob").value;
+ $("hEmail").textContent=$("pEmail").textContent=$("bEmail").value;
+ $("hAddrTop").textContent=$("hAddr").textContent=$("pAddr").textContent=shopAddr;
+ $("hTime").textContent=$("pTime").textContent=$("oTime").value+" - "+$("cTime").value;
+ $("hLunch").textContent=$("pLunch").textContent=$("lStart").value+" - "+$("lEnd").value;
+ var band=dayNames.filter(function(d,i){return !openDays[i]});
+ $("hHol").textContent=$("pHol").textContent=band.length?band.join(", "):"No Holiday";
+ drawDays();drawShopId();show("home");
+}
+</script></body></html>
